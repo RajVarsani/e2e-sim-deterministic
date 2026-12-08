@@ -1,4 +1,7 @@
+import { useState } from "react";
 import type { Letter, Recipient } from "./types";
+
+const STATUSES = ["draft", "rendering", "delivered", "failed"];
 
 type Props = {
   letters: Letter[];
@@ -16,15 +19,23 @@ type Props = {
 };
 
 export default function LettersTable({ letters, recipients, selected, bulkNotice, confirmingId, canPublish, onToggle, onPublishSelected, onEdit, onPublish, onConfirmDelete, onDelete }: Props) {
+  const [status, setStatus] = useState("");
+  const shown = status ? letters.filter((l) => l.status === status) : letters;
   return (
     <>
       <h2>Letters</h2>
       <button onClick={onPublishSelected} disabled={selected.length === 0}>Publish selected</button>
       {bulkNotice && <p className="ok" role="status">{bulkNotice}</p>}
+      <label>Status
+        <select value={status} onChange={(e) => setStatus(e.target.value)}>
+          <option value="">All</option>
+          {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+        </select>
+      </label>
       <table>
         <thead><tr><th></th><th>Title</th><th>Recipient</th><th>Status</th><th>Actions</th></tr></thead>
         <tbody>
-          {letters.map((l) => (
+          {shown.map((l) => (
             <tr key={l.id}>
               <td>{!l.published && <input type="checkbox" aria-label={`Select ${l.title}`} checked={selected.includes(l.id)} onChange={() => onToggle(l.id)} />}</td>
               <td>{l.title}</td>
@@ -48,6 +59,7 @@ export default function LettersTable({ letters, recipients, selected, bulkNotice
             </tr>
           ))}
           {letters.length === 0 && <tr><td colSpan={5}>Nothing here yet. Compose your first letter above.</td></tr>}
+          {letters.length > 0 && shown.length === 0 && <tr><td colSpan={5}>No letters with this status.</td></tr>}
         </tbody>
       </table>
     </>
