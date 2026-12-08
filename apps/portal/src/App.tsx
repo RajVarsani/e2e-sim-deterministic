@@ -44,19 +44,23 @@ function Notifications() {
 function Inbox() {
   const fetchInbox = useCallback(() => api<Item[]>("/inbox"), []);
   const { data } = usePoll(fetchInbox, 1000);
+  const [q, setQ] = useState("");
+  const shown = data?.filter((l) => l.title.toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <main>
       <h2>Inbox</h2>
+      <label>Search letters <input type="search" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       <table>
         <thead><tr><th>Letter</th><th>Status</th></tr></thead>
         <tbody>
-          {data?.map((l) => (
+          {shown?.map((l) => (
             <tr key={l.id}>
               <td>{l.status === "ready" ? <a href={`/letters/${l.id}`}>{l.title}</a> : l.title}{l.status === "ready" && !l.read && <> <span className="badge">New</span></>}</td>
               <td><span className={`status status-${l.status}`}>{l.status}</span></td>
             </tr>
           ))}
           {data?.length === 0 && <tr><td colSpan={2}>No letters yet.</td></tr>}
+          {data && data.length > 0 && shown?.length === 0 && <tr><td colSpan={2}>No letters match your search.</td></tr>}
         </tbody>
       </table>
     </main>
