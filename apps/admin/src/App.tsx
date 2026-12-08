@@ -27,6 +27,8 @@ function Letters({ canPublish }: { canPublish: boolean }) {
   const [recipients, setRecipients] = useState<Recipient[]>([]);
   const [editing, setEditing] = useState<Letter | null>(null);
   const [error, setError] = useState("");
+  const [selected, setSelected] = useState<number[]>([]);
+  const [bulkNotice, setBulkNotice] = useState("");
   const [confirmingId, setConfirmingId] = useState<number | null>(null);
   const [templates, setTemplates] = useState<Template[]>([]);
   const [notice, setNotice] = useState("");
@@ -77,6 +79,16 @@ function Letters({ canPublish }: { canPublish: boolean }) {
     try { await api(`/letters/${l.id}/publish${q}`, { method: "POST" }); await load(); } catch (err) { setError((err as Error).message); }
   }
 
+  async function publishSelected() {
+    const ids = selected;
+    try {
+      for (const id of ids) await api(`/letters/${id}/publish`, { method: "POST" });
+      setSelected([]);
+      setBulkNotice(`Published ${ids.length} letters`);
+      await load();
+    } catch (err) { setError((err as Error).message); }
+  }
+  const toggle = (id: number) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   async function remove(l: Letter) {
     try {
       await api(`/letters/${l.id}`, { method: "DELETE" });
@@ -114,11 +126,14 @@ function Letters({ canPublish }: { canPublish: boolean }) {
       </form>
 
       <h2>Letters</h2>
+      <button onClick={publishSelected} disabled={selected.length === 0}>Publish selected</button>
+      {bulkNotice && <p className="ok" role="status">{bulkNotice}</p>}
       <table>
-        <thead><tr><th>Title</th><th>Recipient</th><th>Status</th><th>Actions</th></tr></thead>
+        <thead><tr><th></th><th>Title</th><th>Recipient</th><th>Status</th><th>Actions</th></tr></thead>
         <tbody>
           {letters.map((l) => (
             <tr key={l.id}>
+              <td>{!l.published && <input type="checkbox" aria-label={`Select ${l.title}`} checked={selected.includes(l.id)} onChange={() => toggle(l.id)} />}</td>
               <td>{l.title}</td>
               <td>{recipients.find((r) => r.id === l.recipientId)?.name ?? l.recipientId}</td>
               <td><span className={`status status-${l.status}`}>{l.status}</span></td>
@@ -139,7 +154,7 @@ function Letters({ canPublish }: { canPublish: boolean }) {
               </td>
             </tr>
           ))}
-          {letters.length === 0 && <tr><td colSpan={4}>Nothing here yet. Compose your first letter above.</td></tr>}
+          {letters.length === 0 && <tr><td colSpan={5}>Nothing here yet. Compose your first letter above.</td></tr>}
         </tbody>
       </table>
     </main>
