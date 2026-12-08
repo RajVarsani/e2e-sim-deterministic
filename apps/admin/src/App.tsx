@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "./api";
 import Login from "./Login";
 import { useSession } from "./useSession";
 
 type Letter = { id: number; title: string; body: string; recipientId: number; published: boolean; status: string; version: number };
+type Template = { id: number; name: string; title: string; body: string };
 type Recipient = { id: number; name: string; email: string };
 
 export default function App() {
@@ -26,9 +27,13 @@ function Letters() {
   const [recipients, setRecipients] = useState<Recipient[]>([]);
   const [editing, setEditing] = useState<Letter | null>(null);
   const [error, setError] = useState("");
+  const [templates, setTemplates] = useState<Template[]>([]);
+  const [notice, setNotice] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
 
   const load = useCallback(() => api<Letter[]>("/letters").then(setLetters).catch((e) => setError(e.message)), []);
-  useEffect(() => { load(); api<Recipient[]>("/users").then(setRecipients); }, [load]);
+  const loadTemplates = useCallback(() => api<Template[]>("/templates").then(setTemplates).catch((e) => setError(e.message)), []);
+  useEffect(() => { load(); loadTemplates(); api<Recipient[]>("/users").then(setRecipients); }, [load, loadTemplates]);
   useEffect(() => { const t = setInterval(load, 1000); return () => clearInterval(t); }, [load]);
 
   async function save(e: FormEvent<HTMLFormElement>) {
@@ -49,6 +54,22 @@ function Letters() {
       await load();
     } catch (err) { setError((err as Error).message); }
   }
+  async function saveTemplate() {
+    const f = new FormData(formRef.current!);
+    setNotice("");
+    try {
+      await api("/templates", { method: "POST", body: { name: f.get("title"), title: f.get("title"), body: f.get("body") } });
+      setError("");
+      setNotice("Template saved");
+      await loadTemplates();
+    } catch (err) { setError((err as Error).message); }
+  }
+  function pickTemplate(id: string) {
+    const t = templates.find((x) => String(x.id) === id);
+    const els = formRef.current!.elements as unknown as Record<string, HTMLInputElement>;
+    els.title.value = t?.title ?? "";
+    els.body.value = t?.body ?? "";
+  }
   async function publish(l: Letter) {
     const q = new URLSearchParams(location.search).get("forceFail") === "1" ? "?forceFail=1" : "";
     try { await api(`/letters/${l.id}/publish${q}`, { method: "POST" }); await load(); } catch (err) { setError((err as Error).message); }
@@ -57,7 +78,13 @@ function Letters() {
   return (
     <main>
       <h2>{editing ? `Edit letter #${editing.id}` : "Compose letter"}</h2>
-      <form key={editing?.id ?? "new"} onSubmit={save} aria-label={editing ? "Edit letter" : "Compose letter"}>
+      <label>Template
+        <select defaultValue="" onChange={(e) => pickTemplate(e.target.value)}>
+          <option value="">Start from scratch</option>
+          {templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+        </select>
+      </label>
+      <form ref={formRef} key={editing?.id ?? "new"} onSubmit={save} aria-label={editing ? "Edit letter" : "Compose letter"}>
         <label>Title <input name="title" required defaultValue={editing?.title} /></label>
         <label>Body <textarea name="body" rows={4} required defaultValue={editing?.body} /></label>
         <label>Recipient
@@ -67,8 +94,10 @@ function Letters() {
           </select>
         </label>
         {error && <p className="error" role="alert">{error}</p>}
+        {notice && <p className="ok" role="status">{notice}</p>}
         <div>
           <button type="submit">{editing ? "Save changes" : "Save draft"}</button>{" "}
+          {!editing && <button type="button" className="secondary" onClick={saveTemplate}>Save as template</button>}{" "}
           {editing && <button type="button" className="secondary" onClick={() => setEditing(null)}>Cancel</button>}
         </div>
       </form>
