@@ -1,31 +1,49 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T19:46:56.029Z",
- "commit": "73cd5e04cb9133add62a958ff5eedf1997ccba87",
- "suiteMs": 75941,
+ "generatedAt": "2026-12-08T19:54:44.813Z",
+ "commit": "96a031c91bbb7d6d8af69fc6f1962ed57f90c729",
+ "suiteMs": 69340,
  "tests": {
   "e2e/seed.spec.ts::seed": {
    "file": "e2e/seed.spec.ts",
    "title": "seed",
-   "durationMs": 296,
+   "durationMs": 324,
    "scenarios": []
   },
   "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once": {
    "file": "e2e/tests/bulk-publish.spec.ts",
    "title": "T02 Publish selected letters at once",
-   "durationMs": 16994,
+   "durationMs": 7729,
    "scenarios": []
   },
   "e2e/tests/inbox-search.spec.ts::Inbox search > T06 Search letters filters the inbox by title": {
    "file": "e2e/tests/inbox-search.spec.ts",
    "title": "T06 Search letters filters the inbox by title",
-   "durationMs": 631,
+   "durationMs": 413,
+   "scenarios": []
+  },
+  "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid": {
+   "file": "e2e/tests/login-lockout.spec.ts",
+   "title": "T20 Admin shows the lockout message; one wrong password still says invalid",
+   "durationMs": 376,
+   "scenarios": []
+  },
+  "e2e/tests/login-lockout.spec.ts::Login lockout > T20 API: locks after 5 failures even with the right password, success resets, test reset clears": {
+   "file": "e2e/tests/login-lockout.spec.ts",
+   "title": "T20 API: locks after 5 failures even with the right password, success resets, test reset clears",
+   "durationMs": 52,
+   "scenarios": []
+  },
+  "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Portal shows the lockout message": {
+   "file": "e2e/tests/login-lockout.spec.ts",
+   "title": "T20 Portal shows the lockout message",
+   "durationMs": 289,
    "scenarios": []
   },
   "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login": {
    "file": "e2e/tests/s1-admin-login.spec.ts",
    "title": "S1 Admin login: wrong password then correct login",
-   "durationMs": 454,
+   "durationMs": 428,
    "scenarios": [
     "S1"
    ]
@@ -33,7 +51,7 @@
   "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal": {
    "file": "e2e/tests/s2-publish-alice.spec.ts",
    "title": "S2 Create and publish letter, Alice sees it in portal",
-   "durationMs": 4870,
+   "durationMs": 6267,
    "scenarios": [
     "S2"
    ]
@@ -41,7 +59,7 @@
   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients": {
    "file": "e2e/tests/s3-connect-crm.spec.ts",
    "title": "S3 Portal Alice connects CRM via OAuth and sees clients",
-   "durationMs": 789,
+   "durationMs": 774,
    "scenarios": [
     "S3"
    ]
@@ -49,7 +67,7 @@
   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body": {
    "file": "e2e/tests/s4-edit-published.spec.ts",
    "title": "S4 Edit published letter re-renders and Alice sees new body",
-   "durationMs": 10281,
+   "durationMs": 11229,
    "scenarios": [
     "S4"
    ]
@@ -57,7 +75,7 @@
   "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed": {
    "file": "e2e/tests/s5-force-fail.spec.ts",
    "title": "S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
-   "durationMs": 6737,
+   "durationMs": 5721,
    "scenarios": [
     "S5"
    ]
@@ -65,7 +83,7 @@
   "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter": {
    "file": "e2e/tests/s6-bob-isolation.spec.ts",
    "title": "S6 Bob cannot access Alice's letter",
-   "durationMs": 7366,
+   "durationMs": 8727,
    "scenarios": [
     "S6"
    ]
@@ -73,133 +91,133 @@
   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 API templates: admin only, create, list, delete, reset": {
    "file": "e2e/tests/t01-templates.spec.ts",
    "title": "T01 API templates: admin only, create, list, delete, reset",
-   "durationMs": 68,
+   "durationMs": 58,
    "scenarios": []
   },
   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it": {
    "file": "e2e/tests/t01-templates.spec.ts",
    "title": "T01 Save a template, reload, start a letter from it",
-   "durationMs": 729,
+   "durationMs": 650,
    "scenarios": []
   },
   "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Deleting the letter being edited resets the form": {
    "file": "e2e/tests/t03-delete-letter.spec.ts",
    "title": "Deleting the letter being edited resets the form",
-   "durationMs": 579,
+   "durationMs": 545,
    "scenarios": []
   },
   "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere": {
    "file": "e2e/tests/t03-delete-letter.spec.ts",
    "title": "Keep restores the row actions, Confirm removes the letter everywhere",
-   "durationMs": 5994,
+   "durationMs": 6397,
    "scenarios": []
   },
   "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy": {
    "file": "e2e/tests/t04-admin-copy.spec.ts",
    "title": "T04 empty table, compose form and tab title use the new copy",
-   "durationMs": 348,
+   "durationMs": 340,
    "scenarios": []
   },
   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 API: inbox read flag set by opening a ready letter": {
    "file": "e2e/tests/t05-notifications.spec.ts",
    "title": "T05 API: inbox read flag set by opening a ready letter",
-   "durationMs": 29,
+   "durationMs": 27,
    "scenarios": []
   },
   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened": {
    "file": "e2e/tests/t05-notifications.spec.ts",
    "title": "T05 Unread ready letters are counted and badged until opened",
-   "durationMs": 1849,
+   "durationMs": 1850,
    "scenarios": []
   },
   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content": {
    "file": "e2e/tests/t07-failed-letter-page.spec.ts",
    "title": "T07 failed letter page says it could not be delivered, with no content",
-   "durationMs": 4003,
+   "durationMs": 4746,
    "scenarios": []
   },
   "e2e/tests/t09-crm-search.spec.ts::CRM client search > API: q filters case-insensitively, no q returns all, other users see none": {
    "file": "e2e/tests/t09-crm-search.spec.ts",
    "title": "API: q filters case-insensitively, no q returns all, other users see none",
-   "durationMs": 756,
+   "durationMs": 722,
    "scenarios": []
   },
   "e2e/tests/t09-crm-search.spec.ts::CRM client search > Search clients filters by name or email, case-insensitive, and shows an empty state": {
    "file": "e2e/tests/t09-crm-search.spec.ts",
    "title": "Search clients filters by name or email, case-insensitive, and shows an empty state",
-   "durationMs": 907,
+   "durationMs": 802,
    "scenarios": []
   },
   "e2e/tests/t10-disconnect-crm.spec.ts::CRM disconnect > T10 Disconnect CRM hides clients, shows Connect CRM, and reconnecting works": {
    "file": "e2e/tests/t10-disconnect-crm.spec.ts",
    "title": "T10 Disconnect CRM hides clients, shows Connect CRM, and reconnecting works",
-   "durationMs": 1179,
+   "durationMs": 1156,
    "scenarios": []
   },
   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back": {
    "file": "e2e/tests/t11-crm-deny.spec.ts",
    "title": "T11 Denying CRM access shows cancelled message and a way back",
-   "durationMs": 741,
+   "durationMs": 712,
    "scenarios": []
   },
   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back": {
    "file": "e2e/tests/t11-crm-deny.spec.ts",
    "title": "T11 Failed token exchange shows failed message and a way back",
-   "durationMs": 433,
+   "durationMs": 398,
    "scenarios": []
   },
   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back": {
    "file": "e2e/tests/t11-crm-deny.spec.ts",
    "title": "T11 Other CRM failures keep the failed message and get a way back",
-   "durationMs": 554,
+   "durationMs": 532,
    "scenarios": []
   },
   "e2e/tests/t13-editor-role.spec.ts::Editor role > portal user in admin > T13 portal users still cannot sign in to admin": {
    "file": "e2e/tests/t13-editor-role.spec.ts",
    "title": "T13 portal users still cannot sign in to admin",
-   "durationMs": 330,
+   "durationMs": 302,
    "scenarios": []
   },
   "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 admin header shows role and keeps the Send button": {
    "file": "e2e/tests/t13-editor-role.spec.ts",
    "title": "T13 admin header shows role and keeps the Send button",
-   "durationMs": 445,
+   "durationMs": 391,
    "scenarios": []
   },
   "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 API: editor publish is 403, editor can list and create, portal is forbidden": {
    "file": "e2e/tests/t13-editor-role.spec.ts",
    "title": "T13 API: editor publish is 403, editor can list and create, portal is forbidden",
-   "durationMs": 45,
+   "durationMs": 41,
    "scenarios": []
   },
   "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send": {
    "file": "e2e/tests/t13-editor-role.spec.ts",
    "title": "T13 editor drafts and edits letters in admin but cannot send",
-   "durationMs": 545,
+   "durationMs": 532,
    "scenarios": []
   },
   "e2e/tests/t14-delivered-status.spec.ts::Delivered status > API: /test/seed accepts delivered and the ready alias; /letters and /inbox report delivered": {
    "file": "e2e/tests/t14-delivered-status.spec.ts",
    "title": "API: /test/seed accepts delivered and the ready alias; /letters and /inbox report delivered",
-   "durationMs": 25,
+   "durationMs": 23,
    "scenarios": []
   },
   "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open": {
    "file": "e2e/tests/t14-delivered-status.spec.ts",
    "title": "Finished letters show delivered in admin and portal and only delivered ones open",
-   "durationMs": 7312,
+   "durationMs": 6201,
    "scenarios": []
   },
   "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save": {
    "file": "e2e/tests/t16-whitespace-title.spec.ts",
    "title": "T16 Admin form shows the API error, keeps values, clears on next save",
-   "durationMs": 610,
+   "durationMs": 552,
    "scenarios": []
   },
   "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 API trims on create and update, rejects empty after trim": {
    "file": "e2e/tests/t16-whitespace-title.spec.ts",
    "title": "T16 API trims on create and update, rejects empty after trim",
-   "durationMs": 42,
+   "durationMs": 34,
    "scenarios": []
   }
  },
@@ -207,6 +225,7 @@
   "apps/admin/src/api.ts": [
    "e2e/seed.spec.ts::seed",
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
@@ -226,6 +245,7 @@
   "apps/admin/src/App.tsx": [
    "e2e/seed.spec.ts::seed",
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
@@ -245,6 +265,7 @@
   "apps/admin/src/Login.tsx": [
    "e2e/seed.spec.ts::seed",
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
@@ -264,6 +285,7 @@
   "apps/admin/src/main.tsx": [
    "e2e/seed.spec.ts::seed",
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
@@ -283,6 +305,7 @@
   "apps/admin/src/useSession.ts": [
    "e2e/seed.spec.ts::seed",
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
@@ -301,6 +324,7 @@
   ],
   "apps/portal/src/api.ts": [
    "e2e/tests/inbox-search.spec.ts::Inbox search > T06 Search letters filters the inbox by title",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Portal shows the lockout message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
@@ -319,6 +343,7 @@
   ],
   "apps/portal/src/App.tsx": [
    "e2e/tests/inbox-search.spec.ts::Inbox search > T06 Search letters filters the inbox by title",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Portal shows the lockout message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
@@ -337,6 +362,7 @@
   ],
   "apps/portal/src/Login.tsx": [
    "e2e/tests/inbox-search.spec.ts::Inbox search > T06 Search letters filters the inbox by title",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Portal shows the lockout message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
@@ -355,6 +381,7 @@
   ],
   "apps/portal/src/main.tsx": [
    "e2e/tests/inbox-search.spec.ts::Inbox search > T06 Search letters filters the inbox by title",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Portal shows the lockout message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
@@ -373,6 +400,7 @@
   ],
   "apps/portal/src/useSession.ts": [
    "e2e/tests/inbox-search.spec.ts::Inbox search > T06 Search letters filters the inbox by title",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Portal shows the lockout message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
@@ -889,7 +917,9 @@
     10,
     12,
     13,
+    15,
     18,
+    24,
     29
    ]
   },
@@ -1078,6 +1108,9 @@
   "api POST /auth/login": [
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
    "e2e/tests/inbox-search.spec.ts::Inbox search > T06 Search letters filters the inbox by title",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 API: locks after 5 failures even with the right password, success resets, test reset clears",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
+   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Portal shows the lockout message",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
