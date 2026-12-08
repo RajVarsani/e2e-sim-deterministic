@@ -43,6 +43,7 @@ function Letters({ canPublish }: { canPublish: boolean }) {
         onToggle={s.toggle}
         onPublishSelected={s.publishSelected}
         onEdit={s.setEditing}
+        onDuplicate={s.duplicate}
         onPublish={s.publish}
         onConfirmDelete={s.setConfirmingId}
         onDelete={s.remove}

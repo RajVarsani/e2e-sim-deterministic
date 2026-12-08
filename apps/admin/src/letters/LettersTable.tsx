@@ -13,12 +13,13 @@ type Props = {
   onToggle: (id: number) => void;
   onPublishSelected: () => void;
   onEdit: (l: Letter) => void;
+  onDuplicate: (l: Letter) => void;
   onPublish: (l: Letter) => void;
   onConfirmDelete: (id: number | null) => void;
   onDelete: (l: Letter) => void;
 };
 
-export default function LettersTable({ letters, recipients, selected, bulkNotice, confirmingId, canPublish, onToggle, onPublishSelected, onEdit, onPublish, onConfirmDelete, onDelete }: Props) {
+export default function LettersTable({ letters, recipients, selected, bulkNotice, confirmingId, canPublish, onToggle, onPublishSelected, onEdit, onDuplicate, onPublish, onConfirmDelete, onDelete }: Props) {
   const [status, setStatus] = useState("");
   const shown = status ? letters.filter((l) => l.status === status) : letters;
   return (
@@ -50,7 +51,9 @@ export default function LettersTable({ letters, recipients, selected, bulkNotice
                   </>
                 ) : (
                   <>
-                    <button className="secondary" onClick={() => onEdit(l)}>Edit</button>{" "}
+                    {l.published
+                      ? <button className="secondary" onClick={() => onDuplicate(l)}>Duplicate</button>
+                      : <button className="secondary" onClick={() => onEdit(l)}>Edit</button>}{" "}
                     {canPublish && (!l.published || l.status === "failed") && <button onClick={() => onPublish(l)}>{l.status === "failed" ? "Resend" : "Send"}</button>}{" "}
                     {canPublish && <button className="secondary" onClick={() => onConfirmDelete(l.id)}>Delete</button>}
                   </>

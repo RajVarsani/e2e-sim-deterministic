@@ -23,11 +23,9 @@ export function useLetters() {
     const form = e.currentTarget;
     const f = new FormData(form);
     const body = { title: f.get("title"), body: f.get("body"), recipientId: Number(f.get("recipient")) };
-    // test hook: ?forceFail=1 on the admin URL makes renders fail (API needs TEST_MODE=1)
-    const q = new URLSearchParams(location.search).get("forceFail") === "1" ? "?forceFail=1" : "";
     try {
       if (editing) {
-        await api(`/letters/${editing.id}${q}`, { method: "PUT", body });
+        await api(`/letters/${editing.id}`, { method: "PUT", body });
         setEditing(null);
       } else {
         await api("/letters", { method: "POST", body });
@@ -46,7 +44,15 @@ export function useLetters() {
       await loadTemplates();
     } catch (err) { setError((err as Error).message); }
   }
+  async function duplicate(l: Letter) {
+    try {
+      await api("/letters", { method: "POST", body: { title: `Copy of ${l.title}`, body: l.body, recipientId: l.recipientId } });
+      setError("");
+      await load();
+    } catch (err) { setError((err as Error).message); }
+  }
   async function publish(l: Letter) {
+    // test hook: ?forceFail=1 on the admin URL makes renders fail (API needs TEST_MODE=1)
     const q = new URLSearchParams(location.search).get("forceFail") === "1" ? "?forceFail=1" : "";
     try { await api(`/letters/${l.id}/publish${q}`, { method: "POST" }); await load(); } catch (err) { setError((err as Error).message); }
   }
@@ -71,6 +77,6 @@ export function useLetters() {
 
   return {
     letters, recipients, templates, editing, setEditing, error, notice, selected, bulkNotice, confirmingId, setConfirmingId,
-    save, saveTemplate, publish, publishSelected, toggle, remove,
+    save, saveTemplate, duplicate, publish, publishSelected, toggle, remove,
   };
 }
