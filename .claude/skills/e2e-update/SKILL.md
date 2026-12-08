@@ -57,4 +57,3 @@ Coverage gap lists added admin/portal lines and new or changed API routes that n
 ## After CI
 
 - The sticky "e2e impact report" comment shows what ran, gaps and integrity flags.
-- Commits marked `[e2e-bot]` may land on your branch: `git pull --rebase` before pushing again.
