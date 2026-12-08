@@ -27,13 +27,10 @@ function Letters() {
   const [recipients, setRecipients] = useState<Recipient[]>([]);
   const [editing, setEditing] = useState<Letter | null>(null);
   const [error, setError] = useState("");
-<<<<<<< HEAD
   const [confirmingId, setConfirmingId] = useState<number | null>(null);
-=======
   const [templates, setTemplates] = useState<Template[]>([]);
   const [notice, setNotice] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
->>>>>>> origin/main
 
   const load = useCallback(() => api<Letter[]>("/letters").then(setLetters).catch((e) => setError(e.message)), []);
   const loadTemplates = useCallback(() => api<Template[]>("/templates").then(setTemplates).catch((e) => setError(e.message)), []);
