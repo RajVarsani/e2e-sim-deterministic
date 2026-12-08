@@ -26,7 +26,7 @@ export default function CrmPanel() {
         <>
           <p className="ok" role="status">CRM connected</p>
           <button className="secondary" onClick={disconnect}>Disconnect CRM</button>
-          <h3>Clients</h3>
+          <h3>Clients ({data.clients.length})</h3>
           <label>Search clients <input type="search" value={q} onChange={(e) => setQ(e.target.value)} /></label>
           {found?.length === 0 && <p>No clients found.</p>}
           <ul aria-label="CRM clients">{found?.map((c) => <li key={c.id}>{c.name} ({c.email})</li>)}</ul>
