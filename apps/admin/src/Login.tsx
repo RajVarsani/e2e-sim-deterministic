@@ -8,7 +8,7 @@ export default function Login({ role, onLogin }: { role: User["role"]; onLogin: 
     const f = new FormData(e.currentTarget);
     try {
       const r = await api<{ token: string; user: User }>("/auth/login", { method: "POST", body: { email: f.get("email"), password: f.get("password") } });
-      if (r.user.role !== role) { setError("This account cannot sign in here"); return; }
+      if (r.user.role === "portal" ? role !== "portal" : role !== "admin") { setError("This account cannot sign in here"); return; }
       setToken(r.token);
       onLogin(r.user);
     } catch (err) {
