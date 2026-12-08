@@ -27,6 +27,7 @@ export function wipeAndSeed() {
   ins.run("admin@example.test", "Admin User", hash("admin-pass-1"), "admin");
   ins.run("alice@example.test", "Alice Portal", hash("alice-pass-1"), "portal");
   ins.run("bob@example.test", "Bob Portal", hash("bob-pass-1"), "portal");
+  ins.run("editor@example.test", "Eddie Editor", hash("editor-pass-1"), "editor");
 }
 
 if ((db.query("SELECT COUNT(*) AS n FROM users").get() as { n: number }).n === 0) wipeAndSeed();
