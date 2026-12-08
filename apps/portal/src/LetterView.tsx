@@ -1,9 +1,8 @@
 import { useCallback } from "react";
 import { api } from "./api";
 import { Link } from "./router";
+import type { Item } from "./types";
 import { usePoll } from "./usePoll";
-
-type Item = { id: number; title: string; status: string; content: string | null };
 
 export default function LetterView({ id }: { id: number }) {
   const fetchOne = useCallback(() => api<Item>(`/inbox/${id}`), [id]);
@@ -15,7 +14,9 @@ export default function LetterView({ id }: { id: number }) {
       <Link to="/">Back to inbox</Link>
       <h2>{data.title}</h2>
       <p>Status: <span className={`status status-${data.status}`}>{data.status}</span></p>
-      {data.status === "ready" ? <article aria-label="Letter content">{data.content}</article> : <p>This letter is being prepared...</p>}
+      {data.status === "ready" ? <article aria-label="Letter content">{data.content}</article>
+        : data.status === "failed" ? <p>This letter could not be delivered. Please contact support.</p>
+        : <p>This letter is being prepared...</p>}
     </main>
   );
 }

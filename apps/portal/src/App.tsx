@@ -3,6 +3,7 @@ import CrmPanel from "./CrmPanel";
 import Inbox from "./Inbox";
 import LetterView from "./LetterView";
 import Login from "./Login";
+import Notifications from "./Notifications";
 import { Link, usePath } from "./router";
 import { useSession } from "./useSession";
 
@@ -20,7 +21,7 @@ function Shell({ name, logout }: { name: string; logout: () => void }) {
     <>
       <header>
         <h1><Link to="/" style={{ color: "inherit", textDecoration: "none" }}>Portal</Link></h1>
-        <span>{name} <button className="secondary" onClick={logout}>Sign out</button></span>
+        <span><Notifications /> {name} <button className="secondary" onClick={logout}>Sign out</button></span>
       </header>
       {path === "/crm/callback" ? <CrmCallback /> : letterId ? <LetterView id={Number(letterId)} /> : <><Inbox /><CrmPanel /></>}
     </>

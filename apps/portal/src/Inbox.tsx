@@ -1,9 +1,8 @@
 import { useCallback } from "react";
 import { api } from "./api";
 import { Link } from "./router";
+import type { Item } from "./types";
 import { usePoll } from "./usePoll";
-
-type Item = { id: number; title: string; status: string; content: string | null };
 
 export default function Inbox() {
   const fetchInbox = useCallback(() => api<Item[]>("/inbox"), []);
@@ -16,7 +15,7 @@ export default function Inbox() {
         <tbody>
           {data?.map((l) => (
             <tr key={l.id}>
-              <td>{l.status === "ready" ? <Link to={`/letters/${l.id}`}>{l.title}</Link> : l.title}</td>
+              <td>{l.status === "ready" ? <Link to={`/letters/${l.id}`}>{l.title}</Link> : l.title}{l.status === "ready" && !l.read && <> <span className="badge">New</span></>}</td>
               <td><span className={`status status-${l.status}`}>{l.status}</span></td>
             </tr>
           ))}

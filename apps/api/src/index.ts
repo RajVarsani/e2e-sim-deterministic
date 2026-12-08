@@ -83,10 +83,28 @@ app.get("/letters/:id", auth, adminOnly, (c) => {
   return l ? c.json(adminView(l)) : c.json({ error: "not found" }, 404);
 });
 app.post("/letters", auth, adminOnly, async (c) => {
-  const { title, body, recipientId } = await c.req.json();
-  if (!title || !body || !recipientId) return c.json({ error: "title, body and recipientId are required" }, 400);
-  const r = db.query("INSERT INTO letters (title, body, recipient_id, updated_at) VALUES (?, ?, ?, ?)").run(title, body, recipientId, Date.now());
+  const b = await c.req.json();
+  const title = String(b.title ?? "").trim();
+  const body = String(b.body ?? "").trim();
+  if (!title) return c.json({ error: "Title is required" }, 400);
+  if (!body) return c.json({ error: "Body is required" }, 400);
+  if (!b.recipientId) return c.json({ error: "title, body and recipientId are required" }, 400);
+  const r = db.query("INSERT INTO letters (title, body, recipient_id, updated_at) VALUES (?, ?, ?, ?)").run(title, body, b.recipientId, Date.now());
   return c.json(adminView(fresh(Number(r.lastInsertRowid))!), 201);
+});
+
+// admin: letter templates
+app.get("/templates", auth, adminOnly, (c) =>
+  c.json(db.query("SELECT id, name, title, body FROM templates ORDER BY id").all()));
+app.post("/templates", auth, adminOnly, async (c) => {
+  const { name, title, body } = await c.req.json().catch(() => ({}));
+  if (!name || !title || !body) return c.json({ error: "name, title and body are required" }, 400);
+  const r = db.query("INSERT INTO templates (name, title, body) VALUES (?, ?, ?)").run(name, title, body);
+  return c.json(db.query("SELECT id, name, title, body FROM templates WHERE id = ?").get(Number(r.lastInsertRowid)), 201);
+});
+app.delete("/templates/:id", auth, adminOnly, (c) => {
+  db.query("DELETE FROM templates WHERE id = ?").run(Number(c.req.param("id")));
+  return c.json({ ok: true });
 });
 
 function startRender(id: number, forceFail: boolean) {
@@ -102,8 +120,12 @@ app.put("/letters/:id", auth, adminOnly, async (c) => {
   const l = fresh(id);
   if (!l) return c.json({ error: "not found" }, 404);
   const b = await c.req.json();
+  const title = b.title === undefined ? l.title : String(b.title).trim();
+  const body = b.body === undefined ? l.body : String(b.body).trim();
+  if (!title) return c.json({ error: "Title is required" }, 400);
+  if (!body) return c.json({ error: "Body is required" }, 400);
   db.query("UPDATE letters SET title = ?, body = ?, recipient_id = ?, version = version + 1, updated_at = ? WHERE id = ?")
-    .run(b.title ?? l.title, b.body ?? l.body, b.recipientId ?? l.recipient_id, Date.now(), id);
+    .run(title, body, b.recipientId ?? l.recipient_id, Date.now(), id);
   if (l.published) startRender(id, wantsFail(c));
   return c.json(adminView(fresh(id)!));
 });
@@ -122,18 +144,21 @@ app.delete("/letters/:id", auth, adminOnly, (c) => {
 });
 
 // portal inbox: only the caller's own published letters
-const inboxItem = (l: Letter) => ({
-  id: l.id, title: l.title, status: l.status, updatedAt: l.updated_at,
+const isRead = (letterId: number, userId: number) => !!db.query("SELECT 1 FROM letter_reads WHERE letter_id = ? AND user_id = ?").get(letterId, userId);
+const inboxItem = (l: Letter, userId: number) => ({
+  id: l.id, title: l.title, status: l.status, updatedAt: l.updated_at, read: isRead(l.id, userId),
   content: l.status === "ready" ? l.rendered_body : null,
 });
 app.get("/inbox", auth, (c) => {
   const u = c.get("user");
-  return c.json((db.query("SELECT * FROM letters WHERE published = 1 AND recipient_id = ? ORDER BY id DESC").all(u.id) as Letter[]).map(inboxItem));
+  return c.json((db.query("SELECT * FROM letters WHERE published = 1 AND recipient_id = ? ORDER BY id DESC").all(u.id) as Letter[]).map((l) => inboxItem(l, u.id)));
 });
 app.get("/inbox/:id", auth, (c) => {
   const u = c.get("user");
   const l = db.query("SELECT * FROM letters WHERE id = ? AND published = 1 AND recipient_id = ?").get(Number(c.req.param("id")), u.id) as Letter | null;
-  return l ? c.json(inboxItem(l)) : c.json({ error: "not found" }, 404);
+  if (!l) return c.json({ error: "not found" }, 404);
+  if (l.status === "ready") db.query("INSERT OR IGNORE INTO letter_reads (letter_id, user_id) VALUES (?, ?)").run(l.id, u.id);
+  return c.json(inboxItem(l, u.id));
 });
 
 // CRM connection
