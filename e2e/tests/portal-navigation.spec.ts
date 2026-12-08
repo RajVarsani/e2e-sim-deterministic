@@ -34,6 +34,8 @@ test.describe("Portal navigation", () => {
     await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
     expect(await alive()).toBe(true);
 
+    // Browser defaults for modified clicks differ per platform; block them after React has run so only the router's decision is observed.
+    await page.evaluate(() => document.addEventListener("click", (e) => e.preventDefault()));
     for (const modifier of ["Control", "Meta", "Shift", "Alt"] as const) {
       await page.getByRole("link", { name: "Nav letter" }).click({ modifiers: [modifier] });
     }
