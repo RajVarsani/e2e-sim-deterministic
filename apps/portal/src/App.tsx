@@ -31,7 +31,7 @@ function usePoll<T>(fn: () => Promise<T>, ms: number) {
   const [error, setError] = useState<{ status?: number; message: string } | null>(null);
   const run = useCallback(() => fn().then(setData).catch((e) => setError(e)), [fn]);
   useEffect(() => { run(); const t = setInterval(run, ms); return () => clearInterval(t); }, [run, ms]);
-  return { data, error };
+  return { data, error, run };
 }
 
 function Notifications() {
@@ -44,19 +44,23 @@ function Notifications() {
 function Inbox() {
   const fetchInbox = useCallback(() => api<Item[]>("/inbox"), []);
   const { data } = usePoll(fetchInbox, 1000);
+  const [q, setQ] = useState("");
+  const shown = data?.filter((l) => l.title.toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <main>
       <h2>My letters</h2>
+      <label>Search letters <input type="search" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       <table>
         <thead><tr><th>Letter</th><th>Status</th></tr></thead>
         <tbody>
-          {data?.map((l) => (
+          {shown?.map((l) => (
             <tr key={l.id}>
               <td>{l.status === "delivered" ? <a href={`/letters/${l.id}`}>{l.title}</a> : l.title}{l.status === "delivered" && !l.read && <> <span className="badge">New</span></>}</td>
               <td><span className={`status status-${l.status}`}>{l.status}</span></td>
             </tr>
           ))}
           {data?.length === 0 && <tr><td colSpan={2}>You have no letters yet.</td></tr>}
+          {data && data.length > 0 && shown?.length === 0 && <tr><td colSpan={2}>No letters match your search.</td></tr>}
         </tbody>
       </table>
     </main>
@@ -82,7 +86,7 @@ function LetterView({ id }: { id: number }) {
 
 function CrmPanel() {
   const fetchCrm = useCallback(() => api<Crm>("/crm/connection"), []);
-  const { data } = usePoll(fetchCrm, 5000);
+  const { data, run: refreshCrm } = usePoll(fetchCrm, 5000);
   const [q, setQ] = useState("");
   const fetchClients = useCallback(() => api<Crm["clients"]>(`/crm/clients?q=${encodeURIComponent(q)}`), [q]);
   const { data: found } = usePoll(fetchClients, 5000);
@@ -91,12 +95,14 @@ function CrmPanel() {
     sessionStorage.setItem("crm_state", q.get("state")!);
     location.href = `${CRM_URL}/authorize?${q}`;
   };
+  const disconnect = () => api("/crm/connection", { method: "DELETE" }).then(refreshCrm);
   return (
     <main>
       <h2>CRM</h2>
       {data?.connected ? (
         <>
           <p className="ok" role="status">Your CRM is connected</p>
+          <button className="secondary" onClick={disconnect}>Disconnect CRM</button>
           <h3>Clients</h3>
           <label>Search clients <input type="search" value={q} onChange={(e) => setQ(e.target.value)} /></label>
           {found?.length === 0 && <p>No clients found.</p>}
