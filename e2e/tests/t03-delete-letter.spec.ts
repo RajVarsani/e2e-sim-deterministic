@@ -29,7 +29,7 @@ test.describe("Delete a letter", () => {
       await expect(row.getByRole("button", { name: "Edit" })).toHaveCount(0);
       await row.getByRole("button", { name: "Keep" }).click();
       await expect(row.getByText("Delete this letter?")).toHaveCount(0);
-      await expect(row.getByRole("button", { name: "Edit" })).toBeVisible();
+      await expect(row.getByRole("button", { name: "Duplicate" })).toBeVisible();
       await expect(row.getByRole("button", { name: "Delete" })).toBeVisible();
 
       await row.getByRole("button", { name: "Delete" }).click();
