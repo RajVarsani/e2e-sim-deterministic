@@ -38,7 +38,7 @@ test.describe("Delete a letter", () => {
       await expect(page.getByText("Nothing here yet. Compose your first letter above.")).toBeVisible();
 
       await expect(alice.page.getByRole("link", { name: title })).toHaveCount(0);
-      await expect(alice.page.getByText("No letters yet.")).toBeVisible();
+      await expect(alice.page.getByText("You have no letters yet.")).toBeVisible();
       await alice.page.goto(letterUrl);
       await expect(alice.page.getByText("Letter not found")).toBeVisible();
     } finally {

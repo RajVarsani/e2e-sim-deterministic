@@ -46,7 +46,7 @@ function Inbox() {
   const { data } = usePoll(fetchInbox, 1000);
   return (
     <main>
-      <h2>Inbox</h2>
+      <h2>My letters</h2>
       <table>
         <thead><tr><th>Letter</th><th>Status</th></tr></thead>
         <tbody>
@@ -56,7 +56,7 @@ function Inbox() {
               <td><span className={`status status-${l.status}`}>{l.status}</span></td>
             </tr>
           ))}
-          {data?.length === 0 && <tr><td colSpan={2}>No letters yet.</td></tr>}
+          {data?.length === 0 && <tr><td colSpan={2}>You have no letters yet.</td></tr>}
         </tbody>
       </table>
     </main>
@@ -96,14 +96,14 @@ function CrmPanel() {
       <h2>CRM</h2>
       {data?.connected ? (
         <>
-          <p className="ok" role="status">CRM connected</p>
+          <p className="ok" role="status">Your CRM is connected</p>
           <h3>Clients</h3>
           <label>Search clients <input type="search" value={q} onChange={(e) => setQ(e.target.value)} /></label>
           {found?.length === 0 && <p>No clients found.</p>}
           <ul aria-label="CRM clients">{found?.map((c) => <li key={c.id}>{c.name} ({c.email})</li>)}</ul>
         </>
       ) : (
-        <button onClick={connect}>Connect CRM</button>
+        <button onClick={connect}>Connect your CRM</button>
       )}
     </main>
   );
