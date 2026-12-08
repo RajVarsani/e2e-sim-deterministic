@@ -3,7 +3,7 @@ import { api } from "./api";
 import Login from "./Login";
 import { useSession } from "./useSession";
 
-type Item = { id: number; title: string; status: string; content: string | null };
+type Item = { id: number; title: string; status: string; content: string | null; read: boolean };
 type Crm = { connected: boolean; clients: { id: string; name: string; email: string }[] };
 
 const CRM_URL = import.meta.env.VITE_CRM_URL as string;
@@ -19,7 +19,7 @@ export default function App() {
     <>
       <header>
         <h1><a href="/" style={{ color: "inherit", textDecoration: "none" }}>Portal</a></h1>
-        <span>{user.name} <button className="secondary" onClick={logout}>Sign out</button></span>
+        <span><Notifications /> {user.name} <button className="secondary" onClick={logout}>Sign out</button></span>
       </header>
       {path === "/crm/callback" ? <CrmCallback /> : letterId ? <LetterView id={Number(letterId)} /> : <><Inbox /><CrmPanel /></>}
     </>
@@ -34,6 +34,13 @@ function usePoll<T>(fn: () => Promise<T>, ms: number) {
   return { data, error };
 }
 
+function Notifications() {
+  const fetchInbox = useCallback(() => api<Item[]>("/inbox"), []);
+  const { data } = usePoll(fetchInbox, 1000);
+  const n = data?.filter((l) => l.status === "ready" && !l.read).length ?? 0;
+  return <span aria-live="polite">Notifications ({n})</span>;
+}
+
 function Inbox() {
   const fetchInbox = useCallback(() => api<Item[]>("/inbox"), []);
   const { data } = usePoll(fetchInbox, 1000);
@@ -45,7 +52,7 @@ function Inbox() {
         <tbody>
           {data?.map((l) => (
             <tr key={l.id}>
-              <td>{l.status === "ready" ? <a href={`/letters/${l.id}`}>{l.title}</a> : l.title}</td>
+              <td>{l.status === "ready" ? <a href={`/letters/${l.id}`}>{l.title}</a> : l.title}{l.status === "ready" && !l.read && <> <span className="badge">New</span></>}</td>
               <td><span className={`status status-${l.status}`}>{l.status}</span></td>
             </tr>
           ))}
@@ -66,7 +73,9 @@ function LetterView({ id }: { id: number }) {
       <a href="/">Back to inbox</a>
       <h2>{data.title}</h2>
       <p>Status: <span className={`status status-${data.status}`}>{data.status}</span></p>
-      {data.status === "ready" ? <article aria-label="Letter content">{data.content}</article> : <p>This letter is being prepared...</p>}
+      {data.status === "ready" ? <article aria-label="Letter content">{data.content}</article>
+        : data.status === "failed" ? <p>This letter could not be delivered. Please contact support.</p>
+        : <p>This letter is being prepared...</p>}
     </main>
   );
 }
@@ -97,13 +106,15 @@ function CrmPanel() {
 
 function CrmCallback() {
   const [msg, setMsg] = useState("Connecting to CRM...");
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     const p = new URLSearchParams(location.search);
     const code = p.get("code");
-    if (p.get("error") || !code || p.get("state") !== sessionStorage.getItem("crm_state")) { setMsg("CRM connection failed"); return; }
+    if (p.get("error") === "access_denied") { setFailed(true); setMsg("CRM connection was cancelled."); return; }
+    if (p.get("error") || !code || p.get("state") !== sessionStorage.getItem("crm_state")) { setFailed(true); setMsg("CRM connection failed"); return; }
     api("/crm/connect", { method: "POST", body: { code, redirectUri: REDIRECT_URI } })
       .then(() => location.replace("/"))
-      .catch(() => setMsg("CRM connection failed"));
+      .catch(() => { setFailed(true); setMsg("CRM connection failed"); });
   }, []);
-  return <main><p role="status">{msg}</p></main>;
+  return <main><p role="status">{msg}</p>{failed && <a href="/">Back to inbox</a>}</main>;
 }
