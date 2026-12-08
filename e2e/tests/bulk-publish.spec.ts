@@ -26,7 +26,7 @@ test.describe("Bulk publish", () => {
     await expect(publishSelected).toBeDisabled();
     for (const t of ["Bulk one", "Bulk two"]) {
       const row = page.locator("tr").filter({ hasText: t });
-      await expect(row).toContainText("ready");
+      await expect(row).toContainText("delivered");
       await expect(row.getByRole("checkbox")).toHaveCount(0);
     }
     const third = page.locator("tr").filter({ hasText: "Bulk three" });
