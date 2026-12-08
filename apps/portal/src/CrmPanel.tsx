@@ -9,7 +9,7 @@ export const REDIRECT_URI = `${location.origin}/crm/callback`;
 
 export default function CrmPanel() {
   const fetchCrm = useCallback(() => api<Crm>("/crm/connection"), []);
-  const { data } = usePoll(fetchCrm, 5000);
+  const { data, run: refreshCrm } = usePoll(fetchCrm, 5000);
   const [q, setQ] = useState("");
   const fetchClients = useCallback(() => api<Crm["clients"]>(`/crm/clients?q=${encodeURIComponent(q)}`), [q]);
   const { data: found } = usePoll(fetchClients, 5000);
@@ -18,12 +18,14 @@ export default function CrmPanel() {
     sessionStorage.setItem("crm_state", q.get("state")!);
     location.href = `${CRM_URL}/authorize?${q}`;
   };
+  const disconnect = () => api("/crm/connection", { method: "DELETE" }).then(refreshCrm);
   return (
     <main>
       <h2>CRM</h2>
       {data?.connected ? (
         <>
           <p className="ok" role="status">CRM connected</p>
+          <button className="secondary" onClick={disconnect}>Disconnect CRM</button>
           <h3>Clients</h3>
           <label>Search clients <input type="search" value={q} onChange={(e) => setQ(e.target.value)} /></label>
           {found?.length === 0 && <p>No clients found.</p>}
