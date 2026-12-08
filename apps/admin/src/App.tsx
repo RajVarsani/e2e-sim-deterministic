@@ -14,7 +14,7 @@ export default function App() {
   return (
     <>
       <header>
-        <h1>Letters Admin</h1>
+        <h1>Letter Studio</h1>
         <span>{user.name} <button className="secondary" onClick={logout}>Sign out</button></span>
       </header>
       <Letters />
@@ -87,14 +87,14 @@ function Letters() {
 
   return (
     <main>
-      <h2>{editing ? `Edit letter #${editing.id}` : "New letter"}</h2>
+      <h2>{editing ? `Edit letter #${editing.id}` : "Compose letter"}</h2>
       <label>Template
         <select defaultValue="" onChange={(e) => pickTemplate(e.target.value)}>
           <option value="">Start from scratch</option>
           {templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
         </select>
       </label>
-      <form ref={formRef} key={editing?.id ?? "new"} onSubmit={save} aria-label={editing ? "Edit letter" : "New letter"}>
+      <form ref={formRef} key={editing?.id ?? "new"} onSubmit={save} aria-label={editing ? "Edit letter" : "Compose letter"}>
         <label>Title <input name="title" required defaultValue={editing?.title} /></label>
         <label>Body <textarea name="body" rows={4} required defaultValue={editing?.body} /></label>
         <label>Recipient
@@ -106,7 +106,7 @@ function Letters() {
         {error && <p className="error" role="alert">{error}</p>}
         {notice && <p className="ok" role="status">{notice}</p>}
         <div>
-          <button type="submit">{editing ? "Save changes" : "Create letter"}</button>{" "}
+          <button type="submit">{editing ? "Save changes" : "Save draft"}</button>{" "}
           {!editing && <button type="button" className="secondary" onClick={saveTemplate}>Save as template</button>}{" "}
           {editing && <button type="button" className="secondary" onClick={() => setEditing(null)}>Cancel</button>}
         </div>
@@ -131,14 +131,14 @@ function Letters() {
                 ) : (
                   <>
                     <button className="secondary" onClick={() => setEditing(l)}>Edit</button>{" "}
-                    {(!l.published || l.status === "failed") && <button onClick={() => publish(l)}>{l.status === "failed" ? "Retry" : "Publish"}</button>}{" "}
+                    {(!l.published || l.status === "failed") && <button onClick={() => publish(l)}>{l.status === "failed" ? "Resend" : "Send"}</button>}{" "}
                     <button className="secondary" onClick={() => setConfirmingId(l.id)}>Delete</button>
                   </>
                 )}
               </td>
             </tr>
           ))}
-          {letters.length === 0 && <tr><td colSpan={4}>No letters yet.</td></tr>}
+          {letters.length === 0 && <tr><td colSpan={4}>Nothing here yet. Compose your first letter above.</td></tr>}
         </tbody>
       </table>
     </main>

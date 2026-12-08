@@ -12,7 +12,7 @@ test.describe("Delete a letter", () => {
     await createLetter(page, title, "Body to delete", "Alice");
     const row = page.getByRole("row").filter({ hasText: title });
     await expect(row).toBeVisible();
-    await row.getByRole("button", { name: "Publish" }).click();
+    await row.getByRole("button", { name: "Send" }).click();
     await expect(row.getByRole("cell", { name: "ready" })).toBeVisible({ timeout: 15_000 });
 
     const alice = await newSession(browser);
@@ -56,6 +56,6 @@ test.describe("Delete a letter", () => {
     await row.getByRole("button", { name: "Delete" }).click();
     await row.getByRole("button", { name: "Confirm delete" }).click();
     await expect(page.getByRole("row").filter({ hasText: title })).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "New letter" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Compose letter" })).toBeVisible();
   });
 });

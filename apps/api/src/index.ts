@@ -136,18 +136,21 @@ app.delete("/letters/:id", auth, adminOnly, (c) => {
 });
 
 // portal inbox: only the caller's own published letters
-const inboxItem = (l: Letter) => ({
-  id: l.id, title: l.title, status: l.status, updatedAt: l.updated_at,
+const isRead = (letterId: number, userId: number) => !!db.query("SELECT 1 FROM letter_reads WHERE letter_id = ? AND user_id = ?").get(letterId, userId);
+const inboxItem = (l: Letter, userId: number) => ({
+  id: l.id, title: l.title, status: l.status, updatedAt: l.updated_at, read: isRead(l.id, userId),
   content: l.status === "ready" ? l.rendered_body : null,
 });
 app.get("/inbox", auth, (c) => {
   const u = c.get("user");
-  return c.json((db.query("SELECT * FROM letters WHERE published = 1 AND recipient_id = ? ORDER BY id DESC").all(u.id) as Letter[]).map(inboxItem));
+  return c.json((db.query("SELECT * FROM letters WHERE published = 1 AND recipient_id = ? ORDER BY id DESC").all(u.id) as Letter[]).map((l) => inboxItem(l, u.id)));
 });
 app.get("/inbox/:id", auth, (c) => {
   const u = c.get("user");
   const l = db.query("SELECT * FROM letters WHERE id = ? AND published = 1 AND recipient_id = ?").get(Number(c.req.param("id")), u.id) as Letter | null;
-  return l ? c.json(inboxItem(l)) : c.json({ error: "not found" }, 404);
+  if (!l) return c.json({ error: "not found" }, 404);
+  if (l.status === "ready") db.query("INSERT OR IGNORE INTO letter_reads (letter_id, user_id) VALUES (?, ?)").run(l.id, u.id);
+  return c.json(inboxItem(l, u.id));
 });
 
 // CRM connection
