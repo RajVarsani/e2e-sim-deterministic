@@ -18,7 +18,7 @@ test.describe("CRM disconnect", () => {
     await portalLogin(page, "alice");
     await expect(page.getByRole("button", { name: "Disconnect CRM" })).toHaveCount(0);
     await connect(page, false);
-    await expect(page.getByRole("list", { name: "CRM clients" }).getByRole("listitem")).toHaveCount(3);
+    await expect(page.getByRole("list", { name: "CRM clients" }).getByRole("listitem")).toHaveCount(4);
 
     await page.getByRole("button", { name: "Disconnect CRM" }).click();
     await expect(page.getByRole("button", { name: "Connect your CRM" })).toBeVisible();
@@ -31,7 +31,7 @@ test.describe("CRM disconnect", () => {
     await expect(page.getByRole("button", { name: "Connect your CRM" })).toBeVisible();
 
     await connect(page, true);
-    await expect(page.getByRole("list", { name: "CRM clients" }).getByRole("listitem")).toHaveCount(3);
+    await expect(page.getByRole("list", { name: "CRM clients" }).getByRole("listitem")).toHaveCount(4);
     await expect(page.getByRole("button", { name: "Disconnect CRM" })).toBeVisible();
   });
 });
