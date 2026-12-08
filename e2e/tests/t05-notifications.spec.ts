@@ -1,7 +1,7 @@
 import { test, expect } from "../fixtures";
 import { reset, urls, portalLogin } from "./helpers";
 
-async function seed(letters: { title: string; body: string; recipientEmail: string; status?: "draft" | "ready" }[]) {
+async function seed(letters: { title: string; body: string; recipientEmail: string; status?: "draft" | "delivered" | "ready" }[]) {
   const r = await fetch(`${urls.api}/test/seed`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ letters }) });
   expect(r.status).toBe(201);
 }
@@ -13,8 +13,8 @@ test.describe("Portal notifications", () => {
 
   test("T05 Unread ready letters are counted and badged until opened", async ({ page }) => {
     await seed([
-      { title: "First letter", body: "One", recipientEmail: "alice@example.test", status: "ready" },
-      { title: "Second letter", body: "Two", recipientEmail: "alice@example.test", status: "ready" },
+      { title: "First letter", body: "One", recipientEmail: "alice@example.test", status: "delivered" },
+      { title: "Second letter", body: "Two", recipientEmail: "alice@example.test", status: "delivered" },
       { title: "Draft letter", body: "Three", recipientEmail: "alice@example.test", status: "draft" },
     ]);
     await portalLogin(page, "alice");
@@ -33,7 +33,7 @@ test.describe("Portal notifications", () => {
   });
 
   test("T05 API: inbox read flag set by opening a ready letter", async ({ request }) => {
-    await seed([{ title: "Ready one", body: "B", recipientEmail: "alice@example.test", status: "ready" }]);
+    await seed([{ title: "Ready one", body: "B", recipientEmail: "alice@example.test", status: "delivered" }]);
     const login = await request.post(`${urls.api}/auth/login`, { data: { email: "alice@example.test", password: "alice-pass-1" } });
     const headers = { Authorization: `Bearer ${((await login.json()) as { token: string }).token}` };
     const list = (await (await request.get(`${urls.api}/inbox`, { headers })).json()) as { id: number; read: boolean }[];
