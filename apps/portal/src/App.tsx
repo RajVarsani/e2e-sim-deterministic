@@ -104,13 +104,15 @@ function CrmPanel() {
 
 function CrmCallback() {
   const [msg, setMsg] = useState("Connecting to CRM...");
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     const p = new URLSearchParams(location.search);
     const code = p.get("code");
-    if (p.get("error") || !code || p.get("state") !== sessionStorage.getItem("crm_state")) { setMsg("CRM connection failed"); return; }
+    if (p.get("error") === "access_denied") { setFailed(true); setMsg("CRM connection was cancelled."); return; }
+    if (p.get("error") || !code || p.get("state") !== sessionStorage.getItem("crm_state")) { setFailed(true); setMsg("CRM connection failed"); return; }
     api("/crm/connect", { method: "POST", body: { code, redirectUri: REDIRECT_URI } })
       .then(() => location.replace("/"))
-      .catch(() => setMsg("CRM connection failed"));
+      .catch(() => { setFailed(true); setMsg("CRM connection failed"); });
   }, []);
-  return <main><p role="status">{msg}</p></main>;
+  return <main><p role="status">{msg}</p>{failed && <a href="/">Back to inbox</a>}</main>;
 }
