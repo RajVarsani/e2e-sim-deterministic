@@ -8,7 +8,7 @@ test.describe("CRM client search", () => {
 
   test("Search clients filters by name or email, case-insensitive, and shows an empty state", async ({ page }) => {
     await portalLogin(page, "alice");
-    await page.getByRole("button", { name: "Connect CRM" }).click();
+    await page.getByRole("button", { name: "Connect your CRM" }).click();
     await signIn(page, "crm.user@example.test", "crm-pass-1");
     await page.getByRole("button", { name: "Allow" }).click();
     await expect(page).toHaveURL(new RegExp(`^${urls.portal}/`));
@@ -36,7 +36,7 @@ test.describe("CRM client search", () => {
 
   test("API: q filters case-insensitively, no q returns all, other users see none", async ({ page }) => {
     await portalLogin(page, "alice");
-    await page.getByRole("button", { name: "Connect CRM" }).click();
+    await page.getByRole("button", { name: "Connect your CRM" }).click();
     await signIn(page, "crm.user@example.test", "crm-pass-1");
     await page.getByRole("button", { name: "Allow" }).click();
     await expect(page.getByRole("list", { name: "CRM clients" }).getByRole("listitem")).toHaveCount(4);

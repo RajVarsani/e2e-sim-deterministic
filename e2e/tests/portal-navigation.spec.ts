@@ -24,14 +24,14 @@ test.describe("Portal navigation", () => {
 
     await page.getByRole("link", { name: "Back to inbox" }).click();
     await expect(page).toHaveURL(urls.portal + "/");
-    await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "My letters" })).toBeVisible();
     expect(await alive()).toBe(true);
 
     await page.goBack();
     await expect(page.getByLabel("Letter content")).toHaveText("Nav body text");
     await page.getByRole("link", { name: "Portal" }).click();
     await expect(page).toHaveURL(urls.portal + "/");
-    await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "My letters" })).toBeVisible();
     expect(await alive()).toBe(true);
 
     // Browser defaults for modified clicks differ per platform; block them after React has run so only the router's decision is observed.
@@ -39,7 +39,7 @@ test.describe("Portal navigation", () => {
     for (const modifier of ["Control", "Meta", "Shift", "Alt"] as const) {
       await page.getByRole("link", { name: "Nav letter" }).click({ modifiers: [modifier] });
     }
-    await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "My letters" })).toBeVisible();
     await expect(page).toHaveURL(urls.portal + "/");
 
     await page.getByRole("button", { name: "Sign out" }).click();
