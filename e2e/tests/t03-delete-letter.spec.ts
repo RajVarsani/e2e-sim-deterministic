@@ -35,7 +35,7 @@ test.describe("Delete a letter", () => {
       await row.getByRole("button", { name: "Delete" }).click();
       await row.getByRole("button", { name: "Confirm delete" }).click();
       await expect(page.getByRole("row").filter({ hasText: title })).toHaveCount(0);
-      await expect(page.getByText("No letters yet.")).toBeVisible();
+      await expect(page.getByText("Nothing here yet. Compose your first letter above.")).toBeVisible();
 
       await expect(alice.page.getByRole("link", { name: title })).toHaveCount(0);
       await expect(alice.page.getByText("No letters yet.")).toBeVisible();
