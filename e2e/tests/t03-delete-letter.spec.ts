@@ -13,7 +13,7 @@ test.describe("Delete a letter", () => {
     const row = page.getByRole("row").filter({ hasText: title });
     await expect(row).toBeVisible();
     await row.getByRole("button", { name: "Send" }).click();
-    await expect(row.getByRole("cell", { name: "ready" })).toBeVisible({ timeout: 15_000 });
+    await expect(row.getByRole("cell", { name: "delivered" })).toBeVisible({ timeout: 15_000 });
 
     const alice = await newSession(browser);
     try {

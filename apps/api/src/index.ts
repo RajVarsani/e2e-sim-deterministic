@@ -11,7 +11,7 @@ const CRM_INTERNAL = internal.crm;
 const CLIENT_ID = process.env.CRM_CLIENT_ID ?? "portal-app";
 const CLIENT_SECRET = process.env.CRM_CLIENT_SECRET ?? "portal-secret";
 
-type User = { id: number; email: string; name: string; role: "admin" | "portal" };
+type User = { id: number; email: string; name: string; role: "admin" | "editor" | "portal" };
 type Letter = {
   id: number; title: string; body: string; recipient_id: number | null; published: number;
   status: string; version: number; rendered_body: string | null; rendered_version: number | null;
@@ -55,6 +55,15 @@ async function adminOnly(c: Context, next: () => Promise<void>) {
   await next();
 }
 
+async function staff(c: Context, next: () => Promise<void>) {
+  if ((c.get("user") as User).role === "portal") return c.json({ error: "forbidden" }, 403);
+  await next();
+}
+async function publisherOnly(c: Context, next: () => Promise<void>) {
+  if ((c.get("user") as User).role !== "admin") return c.json({ error: "Only admins can publish" }, 403);
+  await next();
+}
+
 app.get("/health", (c) => c.json({ ok: true }));
 
 // auth
@@ -73,16 +82,16 @@ app.post("/auth/logout", auth, (c) => {
 });
 
 // admin: users + letters
-app.get("/users", auth, adminOnly, (c) =>
+app.get("/users", auth, staff, (c) =>
   c.json(db.query("SELECT id, email, name FROM users WHERE role = 'portal' ORDER BY id").all()));
 
-app.get("/letters", auth, adminOnly, (c) =>
+app.get("/letters", auth, staff, (c) =>
   c.json((db.query("SELECT * FROM letters ORDER BY id DESC").all() as Letter[]).map(adminView)));
-app.get("/letters/:id", auth, adminOnly, (c) => {
+app.get("/letters/:id", auth, staff, (c) => {
   const l = fresh(Number(c.req.param("id")));
   return l ? c.json(adminView(l)) : c.json({ error: "not found" }, 404);
 });
-app.post("/letters", auth, adminOnly, async (c) => {
+app.post("/letters", auth, staff, async (c) => {
   const b = await c.req.json();
   const title = String(b.title ?? "").trim();
   const body = String(b.body ?? "").trim();
@@ -94,9 +103,9 @@ app.post("/letters", auth, adminOnly, async (c) => {
 });
 
 // admin: letter templates
-app.get("/templates", auth, adminOnly, (c) =>
+app.get("/templates", auth, staff, (c) =>
   c.json(db.query("SELECT id, name, title, body FROM templates ORDER BY id").all()));
-app.post("/templates", auth, adminOnly, async (c) => {
+app.post("/templates", auth, staff, async (c) => {
   const { name, title, body } = await c.req.json().catch(() => ({}));
   if (!name || !title || !body) return c.json({ error: "name, title and body are required" }, 400);
   const r = db.query("INSERT INTO templates (name, title, body) VALUES (?, ?, ?)").run(name, title, body);
@@ -115,7 +124,7 @@ function startRender(id: number, forceFail: boolean) {
 // forceFail=1 query hook only works when TEST_MODE=1
 const wantsFail = (c: Context) => TEST_MODE && c.req.query("forceFail") === "1";
 
-app.put("/letters/:id", auth, adminOnly, async (c) => {
+app.put("/letters/:id", auth, staff, async (c) => {
   const id = Number(c.req.param("id"));
   const l = fresh(id);
   if (!l) return c.json({ error: "not found" }, 404);
@@ -129,7 +138,7 @@ app.put("/letters/:id", auth, adminOnly, async (c) => {
   if (l.published) startRender(id, wantsFail(c));
   return c.json(adminView(fresh(id)!));
 });
-app.post("/letters/:id/publish", auth, adminOnly, (c) => {
+app.post("/letters/:id/publish", auth, publisherOnly, (c) => {
   const id = Number(c.req.param("id"));
   const l = fresh(id);
   if (!l) return c.json({ error: "not found" }, 404);
@@ -147,7 +156,7 @@ app.delete("/letters/:id", auth, adminOnly, (c) => {
 const isRead = (letterId: number, userId: number) => !!db.query("SELECT 1 FROM letter_reads WHERE letter_id = ? AND user_id = ?").get(letterId, userId);
 const inboxItem = (l: Letter, userId: number) => ({
   id: l.id, title: l.title, status: l.status, updatedAt: l.updated_at, read: isRead(l.id, userId),
-  content: l.status === "ready" ? l.rendered_body : null,
+  content: l.status === "delivered" ? l.rendered_body : null,
 });
 app.get("/inbox", auth, (c) => {
   const u = c.get("user");
@@ -157,7 +166,7 @@ app.get("/inbox/:id", auth, (c) => {
   const u = c.get("user");
   const l = db.query("SELECT * FROM letters WHERE id = ? AND published = 1 AND recipient_id = ?").get(Number(c.req.param("id")), u.id) as Letter | null;
   if (!l) return c.json({ error: "not found" }, 404);
-  if (l.status === "ready") db.query("INSERT OR IGNORE INTO letter_reads (letter_id, user_id) VALUES (?, ?)").run(l.id, u.id);
+  if (l.status === "delivered") db.query("INSERT OR IGNORE INTO letter_reads (letter_id, user_id) VALUES (?, ?)").run(l.id, u.id);
   return c.json(inboxItem(l, u.id));
 });
 
@@ -167,6 +176,13 @@ app.get("/crm/connection", auth, (c) => {
   const conn = db.query("SELECT connected_at FROM crm_connections WHERE user_id = ?").get(u.id) as { connected_at: number } | null;
   const clients = db.query("SELECT external_id AS id, name, email FROM crm_clients WHERE user_id = ? ORDER BY id").all(u.id);
   return c.json({ connected: !!conn, connectedAt: conn?.connected_at ?? null, clients });
+});
+app.get("/crm/clients", auth, (c) => {
+  const u = c.get("user");
+  const q = (c.req.query("q") ?? "").toLowerCase();
+  return c.json(db.query(
+    "SELECT external_id AS id, name, email FROM crm_clients WHERE user_id = ? AND (instr(lower(name), ?) > 0 OR instr(lower(email), ?) > 0) ORDER BY id",
+  ).all(u.id, q, q));
 });
 app.post("/crm/connect", auth, async (c) => {
   const u = c.get("user");
@@ -207,13 +223,13 @@ if (TEST_MODE) {
   app.post("/test/seed", async (c) => {
     const { letters = [] } = await c.req.json().catch(() => ({}));
     const out: unknown[] = [];
-    for (const l of letters as { title: string; body: string; recipientEmail: string; status?: "draft" | "ready" }[]) {
+    for (const l of letters as { title: string; body: string; recipientEmail: string; status?: "draft" | "delivered" | "ready" }[]) {
       const u = db.query("SELECT id FROM users WHERE email = ?").get(l.recipientEmail) as { id: number } | null;
       if (!u) return c.json({ error: `unknown recipient ${l.recipientEmail}` }, 400);
-      const ready = l.status === "ready";
+      const delivered = l.status === "delivered" || l.status === "ready";
       const r = db.query(
         "INSERT INTO letters (title, body, recipient_id, published, status, rendered_body, rendered_version, updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, ?)",
-      ).run(l.title, l.body, u.id, ready ? 1 : 0, ready ? "ready" : "draft", ready ? l.body : null, Date.now());
+      ).run(l.title, l.body, u.id, delivered ? 1 : 0, delivered ? "delivered" : "draft", delivered ? l.body : null, Date.now());
       out.push(adminView(fresh(Number(r.lastInsertRowid))!));
     }
     return c.json({ letters: out }, 201);
