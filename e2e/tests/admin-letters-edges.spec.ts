@@ -24,6 +24,16 @@ test.describe("Admin letters table edges", () => {
     await expect(row.getByRole("cell", { name: /^\d+$/ })).toBeVisible();
   });
 
+  test("Cancel leaves edit mode and returns to the compose form", async ({ page }) => {
+    await seed("alice@example.test", "Cancel me");
+    await adminLogin(page);
+    await page.getByRole("row").filter({ hasText: "Cancel me" }).getByRole("button", { name: "Edit" }).click();
+    await expect(page.getByRole("heading", { name: /^Edit letter #/ })).toBeVisible();
+    await page.getByRole("button", { name: "Cancel" }).click();
+    await expect(page.getByRole("heading", { name: "Compose letter" })).toBeVisible();
+    await expect(page.getByLabel("Title")).toHaveValue("");
+  });
+
   test("a failing letters list shows the error", async ({ page }) => {
     await adminLogin(page);
     await page.route("**/letters", (route) =>
