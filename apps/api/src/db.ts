@@ -16,12 +16,13 @@ CREATE TABLE IF NOT EXISTS letters (
   updated_at INTEGER
 );
 CREATE TABLE IF NOT EXISTS templates (id INTEGER PRIMARY KEY, name TEXT, title TEXT, body TEXT);
+CREATE TABLE IF NOT EXISTS letter_reads (letter_id INTEGER, user_id INTEGER, PRIMARY KEY (letter_id, user_id));
 CREATE TABLE IF NOT EXISTS crm_connections (user_id INTEGER PRIMARY KEY, access_token TEXT, connected_at INTEGER);
 CREATE TABLE IF NOT EXISTS crm_clients (id INTEGER PRIMARY KEY, user_id INTEGER, external_id TEXT, name TEXT, email TEXT);
 `);
 
 export function wipeAndSeed() {
-  db.exec("DELETE FROM users; DELETE FROM sessions; DELETE FROM letters; DELETE FROM templates; DELETE FROM crm_connections; DELETE FROM crm_clients;");
+  db.exec("DELETE FROM users; DELETE FROM sessions; DELETE FROM letters; DELETE FROM letter_reads; DELETE FROM templates; DELETE FROM crm_connections; DELETE FROM crm_clients;");
   const ins = db.prepare("INSERT INTO users (email, name, password, role) VALUES (?, ?, ?, ?)");
   ins.run("admin@example.test", "Admin User", hash("admin-pass-1"), "admin");
   ins.run("alice@example.test", "Alice Portal", hash("alice-pass-1"), "portal");
