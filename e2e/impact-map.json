@@ -1,97 +1,97 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T20:19:56.815Z",
- "commit": "bb87e80ade5f7e5932c78b924372f9e27461c096",
- "suiteMs": 80663,
+ "generatedAt": "2026-12-08T20:23:53.828Z",
+ "commit": "e0bd6f11a9e4fdbb310dbf472bacfe99f865a604",
+ "suiteMs": 81335,
  "tests": {
   "e2e/seed.spec.ts::seed": {
    "file": "e2e/seed.spec.ts",
    "title": "seed",
-   "durationMs": 301,
+   "durationMs": 299,
    "scenarios": []
   },
   "e2e/tests/admin-letters-edges.spec.ts::Admin letters table edges > a failing letters list shows the error": {
    "file": "e2e/tests/admin-letters-edges.spec.ts",
    "title": "a failing letters list shows the error",
-   "durationMs": 1605,
+   "durationMs": 1637,
    "scenarios": []
   },
   "e2e/tests/admin-letters-edges.spec.ts::Admin letters table edges > a failing send shows the error, and signing out stops the polling": {
    "file": "e2e/tests/admin-letters-edges.spec.ts",
    "title": "a failing send shows the error, and signing out stops the polling",
-   "durationMs": 477,
+   "durationMs": 431,
    "scenarios": []
   },
   "e2e/tests/admin-letters-edges.spec.ts::Admin letters table edges > Cancel leaves edit mode and returns to the compose form": {
    "file": "e2e/tests/admin-letters-edges.spec.ts",
    "title": "Cancel leaves edit mode and returns to the compose form",
-   "durationMs": 431,
+   "durationMs": 441,
    "scenarios": []
   },
   "e2e/tests/admin-letters-edges.spec.ts::Admin letters table edges > recipient that is not a portal user shows the raw recipient id": {
    "file": "e2e/tests/admin-letters-edges.spec.ts",
    "title": "recipient that is not a portal user shows the raw recipient id",
-   "durationMs": 353,
+   "durationMs": 362,
    "scenarios": []
   },
   "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once": {
    "file": "e2e/tests/bulk-publish.spec.ts",
    "title": "T02 Publish selected letters at once",
-   "durationMs": 6674,
+   "durationMs": 5700,
    "scenarios": []
   },
   "e2e/tests/inbox-search.spec.ts::Inbox search > T06 Search letters filters the inbox by title": {
    "file": "e2e/tests/inbox-search.spec.ts",
    "title": "T06 Search letters filters the inbox by title",
-   "durationMs": 401,
+   "durationMs": 442,
    "scenarios": []
   },
   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid": {
    "file": "e2e/tests/login-lockout.spec.ts",
    "title": "T20 Admin shows the lockout message; one wrong password still says invalid",
-   "durationMs": 370,
+   "durationMs": 392,
    "scenarios": []
   },
   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 API: locks after 5 failures even with the right password, success resets, test reset clears": {
    "file": "e2e/tests/login-lockout.spec.ts",
    "title": "T20 API: locks after 5 failures even with the right password, success resets, test reset clears",
-   "durationMs": 64,
+   "durationMs": 55,
    "scenarios": []
   },
   "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Portal shows the lockout message": {
    "file": "e2e/tests/login-lockout.spec.ts",
    "title": "T20 Portal shows the lockout message",
-   "durationMs": 302,
+   "durationMs": 329,
    "scenarios": []
   },
   "e2e/tests/portal-navigation.spec.ts::Portal navigation > CRM callback without a valid code shows a failure and does not reload": {
    "file": "e2e/tests/portal-navigation.spec.ts",
    "title": "CRM callback without a valid code shows a failure and does not reload",
-   "durationMs": 935,
+   "durationMs": 535,
    "scenarios": []
   },
   "e2e/tests/portal-navigation.spec.ts::Portal navigation > deep link to a letter opens it directly": {
    "file": "e2e/tests/portal-navigation.spec.ts",
    "title": "deep link to a letter opens it directly",
-   "durationMs": 3197,
+   "durationMs": 463,
    "scenarios": []
   },
   "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter links, Back to inbox and browser history navigate without a full page load": {
    "file": "e2e/tests/portal-navigation.spec.ts",
    "title": "letter links, Back to inbox and browser history navigate without a full page load",
-   "durationMs": 669,
+   "durationMs": 781,
    "scenarios": []
   },
   "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message": {
    "file": "e2e/tests/portal-navigation.spec.ts",
    "title": "letter that is still rendering shows the preparing message",
-   "durationMs": 503,
+   "durationMs": 1497,
    "scenarios": []
   },
   "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login": {
    "file": "e2e/tests/s1-admin-login.spec.ts",
    "title": "S1 Admin login: wrong password then correct login",
-   "durationMs": 375,
+   "durationMs": 431,
    "scenarios": [
     "S1"
    ]
@@ -99,7 +99,7 @@
   "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal": {
    "file": "e2e/tests/s2-publish-alice.spec.ts",
    "title": "S2 Create and publish letter, Alice sees it in portal",
-   "durationMs": 8177,
+   "durationMs": 6246,
    "scenarios": [
     "S2"
    ]
@@ -107,23 +107,15 @@
   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients": {
    "file": "e2e/tests/s3-connect-crm.spec.ts",
    "title": "S3 Portal Alice connects CRM via OAuth and sees clients",
-   "durationMs": 681,
+   "durationMs": 735,
    "scenarios": [
     "S3"
-   ]
-  },
-  "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body": {
-   "file": "e2e/tests/s4-edit-published.spec.ts",
-   "title": "S4 Edit published letter re-renders and Alice sees new body",
-   "durationMs": 10097,
-   "scenarios": [
-    "S4"
    ]
   },
   "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed": {
    "file": "e2e/tests/s5-force-fail.spec.ts",
    "title": "S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
-   "durationMs": 4634,
+   "durationMs": 5709,
    "scenarios": [
     "S5"
    ]
@@ -131,7 +123,7 @@
   "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter": {
    "file": "e2e/tests/s6-bob-isolation.spec.ts",
    "title": "S6 Bob cannot access Alice's letter",
-   "durationMs": 4542,
+   "durationMs": 5724,
    "scenarios": [
     "S6"
    ]
@@ -139,97 +131,97 @@
   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 API templates: admin only, create, list, delete, reset": {
    "file": "e2e/tests/t01-templates.spec.ts",
    "title": "T01 API templates: admin only, create, list, delete, reset",
-   "durationMs": 78,
+   "durationMs": 64,
    "scenarios": []
   },
   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it": {
    "file": "e2e/tests/t01-templates.spec.ts",
    "title": "T01 Save a template, reload, start a letter from it",
-   "durationMs": 580,
+   "durationMs": 693,
    "scenarios": []
   },
   "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Deleting the letter being edited resets the form": {
    "file": "e2e/tests/t03-delete-letter.spec.ts",
    "title": "Deleting the letter being edited resets the form",
-   "durationMs": 513,
+   "durationMs": 581,
    "scenarios": []
   },
   "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere": {
    "file": "e2e/tests/t03-delete-letter.spec.ts",
    "title": "Keep restores the row actions, Confirm removes the letter everywhere",
-   "durationMs": 5924,
+   "durationMs": 7868,
    "scenarios": []
   },
   "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy": {
    "file": "e2e/tests/t04-admin-copy.spec.ts",
    "title": "T04 empty table, compose form and tab title use the new copy",
-   "durationMs": 316,
+   "durationMs": 350,
    "scenarios": []
   },
   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 API: inbox read flag set by opening a ready letter": {
    "file": "e2e/tests/t05-notifications.spec.ts",
    "title": "T05 API: inbox read flag set by opening a ready letter",
-   "durationMs": 31,
+   "durationMs": 28,
    "scenarios": []
   },
   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened": {
    "file": "e2e/tests/t05-notifications.spec.ts",
    "title": "T05 Unread ready letters are counted and badged until opened",
-   "durationMs": 1692,
+   "durationMs": 1701,
    "scenarios": []
   },
   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content": {
    "file": "e2e/tests/t07-failed-letter-page.spec.ts",
    "title": "T07 failed letter page says it could not be delivered, with no content",
-   "durationMs": 6717,
+   "durationMs": 5860,
    "scenarios": []
   },
   "e2e/tests/t09-crm-search.spec.ts::CRM client search > API: q filters case-insensitively, no q returns all, other users see none": {
    "file": "e2e/tests/t09-crm-search.spec.ts",
    "title": "API: q filters case-insensitively, no q returns all, other users see none",
-   "durationMs": 613,
+   "durationMs": 647,
    "scenarios": []
   },
   "e2e/tests/t09-crm-search.spec.ts::CRM client search > Search clients filters by name or email, case-insensitive, and shows an empty state": {
    "file": "e2e/tests/t09-crm-search.spec.ts",
    "title": "Search clients filters by name or email, case-insensitive, and shows an empty state",
-   "durationMs": 672,
+   "durationMs": 730,
    "scenarios": []
   },
   "e2e/tests/t10-disconnect-crm.spec.ts::CRM disconnect > T10 Disconnect CRM hides clients, shows Connect CRM, and reconnecting works": {
    "file": "e2e/tests/t10-disconnect-crm.spec.ts",
    "title": "T10 Disconnect CRM hides clients, shows Connect CRM, and reconnecting works",
-   "durationMs": 972,
+   "durationMs": 1065,
    "scenarios": []
   },
   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back": {
    "file": "e2e/tests/t11-crm-deny.spec.ts",
    "title": "T11 Denying CRM access shows cancelled message and a way back",
-   "durationMs": 634,
+   "durationMs": 688,
    "scenarios": []
   },
   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back": {
    "file": "e2e/tests/t11-crm-deny.spec.ts",
    "title": "T11 Failed token exchange shows failed message and a way back",
-   "durationMs": 638,
+   "durationMs": 436,
    "scenarios": []
   },
   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back": {
    "file": "e2e/tests/t11-crm-deny.spec.ts",
    "title": "T11 Other CRM failures keep the failed message and get a way back",
-   "durationMs": 402,
+   "durationMs": 475,
    "scenarios": []
   },
   "e2e/tests/t13-editor-role.spec.ts::Editor role > portal user in admin > T13 portal users still cannot sign in to admin": {
    "file": "e2e/tests/t13-editor-role.spec.ts",
    "title": "T13 portal users still cannot sign in to admin",
-   "durationMs": 295,
+   "durationMs": 308,
    "scenarios": []
   },
   "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 admin header shows role and keeps the Send button": {
    "file": "e2e/tests/t13-editor-role.spec.ts",
    "title": "T13 admin header shows role and keeps the Send button",
-   "durationMs": 401,
+   "durationMs": 417,
    "scenarios": []
   },
   "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 API: editor publish is 403, editor can list and create, portal is forbidden": {
@@ -241,49 +233,61 @@
   "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send": {
    "file": "e2e/tests/t13-editor-role.spec.ts",
    "title": "T13 editor drafts and edits letters in admin but cannot send",
-   "durationMs": 486,
+   "durationMs": 549,
    "scenarios": []
   },
   "e2e/tests/t14-delivered-status.spec.ts::Delivered status > API: /test/seed accepts delivered and the ready alias; /letters and /inbox report delivered": {
    "file": "e2e/tests/t14-delivered-status.spec.ts",
    "title": "API: /test/seed accepts delivered and the ready alias; /letters and /inbox report delivered",
-   "durationMs": 25,
+   "durationMs": 24,
    "scenarios": []
   },
   "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open": {
    "file": "e2e/tests/t14-delivered-status.spec.ts",
    "title": "Finished letters show delivered in admin and portal and only delivered ones open",
-   "durationMs": 4138,
+   "durationMs": 6270,
+   "scenarios": []
+  },
+  "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > API: PUT on a published letter is 409, on a draft it still works": {
+   "file": "e2e/tests/t15-published-readonly.spec.ts",
+   "title": "API: PUT on a published letter is 409, on a draft it still works",
+   "durationMs": 31,
+   "scenarios": []
+  },
+  "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft": {
+   "file": "e2e/tests/t15-published-readonly.spec.ts",
+   "title": "published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
+   "durationMs": 6361,
    "scenarios": []
   },
   "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save": {
    "file": "e2e/tests/t16-whitespace-title.spec.ts",
    "title": "T16 Admin form shows the API error, keeps values, clears on next save",
-   "durationMs": 543,
+   "durationMs": 618,
    "scenarios": []
   },
   "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 API trims on create and update, rejects empty after trim": {
    "file": "e2e/tests/t16-whitespace-title.spec.ts",
    "title": "T16 API trims on create and update, rejects empty after trim",
-   "durationMs": 35,
+   "durationMs": 30,
    "scenarios": []
   },
   "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters": {
    "file": "e2e/tests/t18-status-filter.spec.ts",
    "title": "failed filter shows only failed letters",
-   "durationMs": 5747,
+   "durationMs": 6833,
    "scenarios": []
   },
   "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change": {
    "file": "e2e/tests/t18-status-filter.spec.ts",
    "title": "select narrows the table, All restores it, and it keeps applying while rows change",
-   "durationMs": 3752,
+   "durationMs": 5797,
    "scenarios": []
   },
   "e2e/tests/t19-portal-copy.spec.ts::Portal copy > Empty inbox, headings, tab title and CRM wording use the friendlier copy": {
    "file": "e2e/tests/t19-portal-copy.spec.ts",
    "title": "Empty inbox, headings, tab title and CRM wording use the friendlier copy",
-   "durationMs": 622,
+   "durationMs": 653,
    "scenarios": []
   }
  },
@@ -298,7 +302,6 @@
    "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
@@ -310,6 +313,7 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > portal user in admin > T13 portal users still cannot sign in to admin",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
@@ -324,7 +328,6 @@
    "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
@@ -336,6 +339,7 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > portal user in admin > T13 portal users still cannot sign in to admin",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
@@ -350,7 +354,6 @@
    "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
@@ -362,6 +365,7 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > portal user in admin > T13 portal users still cannot sign in to admin",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
@@ -376,7 +380,6 @@
    "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
@@ -388,6 +391,7 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > portal user in admin > T13 portal users still cannot sign in to admin",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
@@ -400,7 +404,6 @@
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
@@ -411,6 +414,7 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 admin header shows role and keeps the Send button",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
@@ -425,7 +429,6 @@
    "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
@@ -437,6 +440,7 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > portal user in admin > T13 portal users still cannot sign in to admin",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
@@ -451,7 +455,6 @@
    "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
@@ -463,6 +466,7 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > portal user in admin > T13 portal users still cannot sign in to admin",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
@@ -477,7 +481,6 @@
    "e2e/tests/login-lockout.spec.ts::Login lockout > T20 Admin shows the lockout message; one wrong password still says invalid",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
@@ -489,6 +492,7 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > portal user in admin > T13 portal users still cannot sign in to admin",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
@@ -502,7 +506,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -526,7 +529,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -550,7 +552,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -574,7 +575,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -598,7 +598,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -622,7 +621,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -646,7 +644,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -670,7 +667,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -694,7 +690,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -718,7 +713,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -741,7 +735,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -765,7 +758,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -824,7 +816,7 @@
     23,
     24,
     34,
-    52
+    53
    ],
    "hit": [
     7,
@@ -837,7 +829,7 @@
     23,
     24,
     34,
-    52
+    53
    ]
   },
   "apps/admin/src/letters/LetterForm.tsx": {
@@ -889,51 +881,53 @@
   "apps/admin/src/letters/LettersTable.tsx": {
    "executable": [
     4,
-    21,
     22,
     23,
     24,
-    28,
-    30,
-    32,
-    38,
+    25,
+    29,
+    31,
+    33,
     39,
     40,
-    42,
-    46,
-    48,
+    41,
+    43,
+    47,
     49,
-    52,
+    50,
     53,
-    54,
     55,
-    61,
-    62,
-    67
+    56,
+    57,
+    58,
+    64,
+    65,
+    70
    ],
    "hit": [
     4,
-    21,
     22,
     23,
     24,
-    28,
-    30,
-    32,
-    38,
+    25,
+    29,
+    31,
+    33,
     39,
     40,
-    42,
-    46,
-    48,
+    41,
+    43,
+    47,
     49,
-    52,
+    50,
     53,
-    54,
     55,
-    61,
-    62,
-    67
+    56,
+    57,
+    58,
+    64,
+    65,
+    70
    ]
   },
   "apps/admin/src/letters/useLetters.ts": {
@@ -957,45 +951,50 @@
     23,
     24,
     25,
+    26,
     27,
     28,
     29,
     30,
     31,
-    32,
     33,
+    34,
     35,
     36,
-    37,
     38,
+    39,
     40,
     41,
     42,
     43,
     44,
     45,
-    46,
     47,
+    48,
     49,
     50,
     51,
-    53,
+    52,
     54,
-    55,
     56,
     57,
-    58,
     59,
     60,
+    61,
     62,
     63,
     64,
     65,
     66,
-    67,
     68,
     69,
-    72
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    78
    ],
    "hit": [
     5,
@@ -1016,42 +1015,46 @@
     23,
     24,
     25,
+    26,
     27,
     28,
     29,
     30,
     31,
-    32,
     33,
+    34,
     35,
     36,
-    37,
     38,
+    39,
     40,
     41,
     42,
     43,
     44,
-    45,
-    46,
+    47,
+    48,
     49,
     50,
     51,
-    53,
     54,
-    55,
     56,
     57,
-    58,
     59,
+    60,
+    61,
     62,
     63,
     64,
     65,
-    66,
-    67,
     68,
-    72
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    78
    ]
   },
   "apps/admin/src/Login.tsx": {
@@ -1487,7 +1490,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -1510,7 +1512,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -1533,7 +1534,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter that is still rendering shows the preparing message",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
@@ -1554,7 +1554,6 @@
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > deep link to a letter opens it directly",
    "e2e/tests/portal-navigation.spec.ts::Portal navigation > letter links, Back to inbox and browser history navigate without a full page load",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
    "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 API: inbox read flag set by opening a ready letter",
@@ -1570,7 +1569,6 @@
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
@@ -1583,12 +1581,15 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > API: /test/seed accepts delivered and the ready alias; /letters and /inbox report delivered",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > API: PUT on a published letter is 409, on a draft it still works",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
   ],
   "api GET /letters/:id": [
-   "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 API: editor publish is 403, editor can list and create, portal is forbidden"
+   "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 API: editor publish is 403, editor can list and create, portal is forbidden",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > API: PUT on a published letter is 409, on a draft it still works"
   ],
   "api GET /templates": [
    "e2e/tests/admin-letters-edges.spec.ts::Admin letters table edges > Cancel leaves edit mode and returns to the compose form",
@@ -1598,7 +1599,6 @@
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 API templates: admin only, create, list, delete, reset",
@@ -1611,6 +1611,7 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 admin header shows role and keeps the Send button",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
@@ -1623,7 +1624,6 @@
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
@@ -1635,6 +1635,7 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 admin header shows role and keeps the Send button",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
@@ -1656,7 +1657,6 @@
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 API templates: admin only, create, list, delete, reset",
@@ -1679,6 +1679,8 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > portal user in admin > T13 portal users still cannot sign in to admin",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > API: /test/seed accepts delivered and the ready alias; /letters and /inbox report delivered",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > API: PUT on a published letter is 409, on a draft it still works",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 API trims on create and update, rejects empty after trim",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
@@ -1701,7 +1703,6 @@
   "api POST /letters": [
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
@@ -1712,6 +1713,8 @@
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 admin header shows role and keeps the Send button",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > API: PUT on a published letter is 409, on a draft it still works",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 API trims on create and update, rejects empty after trim",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 Admin form shows the API error, keeps values, clears on next save",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters"
@@ -1719,13 +1722,13 @@
   "api POST /letters/:id/publish": [
    "e2e/tests/bulk-publish.spec.ts::Bulk publish > T02 Publish selected letters at once",
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t03-delete-letter.spec.ts::Delete a letter > Keep restores the row actions, Confirm removes the letter everywhere",
    "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 API: editor publish is 403, editor can list and create, portal is forbidden",
    "e2e/tests/t14-delivered-status.spec.ts::Delivered status > Finished letters show delivered in admin and portal and only delivered ones open",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > failed filter shows only failed letters",
    "e2e/tests/t18-status-filter.spec.ts::Filter letters by status > select narrows the table, All restores it, and it keeps applying while rows change"
   ],
@@ -1734,9 +1737,10 @@
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it"
   ],
   "api PUT /letters/:id": [
-   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 API: editor publish is 403, editor can list and create, portal is forbidden",
    "e2e/tests/t13-editor-role.spec.ts::Editor role > T13 editor drafts and edits letters in admin but cannot send",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > API: PUT on a published letter is 409, on a draft it still works",
+   "e2e/tests/t15-published-readonly.spec.ts::Published letters are read-only > published row has Duplicate and no Edit; Duplicate makes an editable, sendable draft",
    "e2e/tests/t16-whitespace-title.spec.ts::Whitespace-only fields > T16 API trims on create and update, rejects empty after trim"
   ],
   "crm GET /api/clients": [
