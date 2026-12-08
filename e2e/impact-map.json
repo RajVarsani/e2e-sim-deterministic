@@ -1,19 +1,19 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T19:24:42.601Z",
- "commit": "c171f5e7e4c95dc1c60545c52a59da02c5e2c07b",
- "suiteMs": 32327,
+ "generatedAt": "2026-12-08T19:30:18.152Z",
+ "commit": "a6e8a6225851c6ced2b3bf123d2d7409e7703207",
+ "suiteMs": 39839,
  "tests": {
   "e2e/seed.spec.ts::seed": {
    "file": "e2e/seed.spec.ts",
    "title": "seed",
-   "durationMs": 291,
+   "durationMs": 588,
    "scenarios": []
   },
   "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login": {
    "file": "e2e/tests/s1-admin-login.spec.ts",
    "title": "S1 Admin login: wrong password then correct login",
-   "durationMs": 453,
+   "durationMs": 348,
    "scenarios": [
     "S1"
    ]
@@ -21,7 +21,7 @@
   "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal": {
    "file": "e2e/tests/s2-publish-alice.spec.ts",
    "title": "S2 Create and publish letter, Alice sees it in portal",
-   "durationMs": 6338,
+   "durationMs": 7108,
    "scenarios": [
     "S2"
    ]
@@ -29,7 +29,7 @@
   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients": {
    "file": "e2e/tests/s3-connect-crm.spec.ts",
    "title": "S3 Portal Alice connects CRM via OAuth and sees clients",
-   "durationMs": 786,
+   "durationMs": 586,
    "scenarios": [
     "S3"
    ]
@@ -37,7 +37,7 @@
   "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body": {
    "file": "e2e/tests/s4-edit-published.spec.ts",
    "title": "S4 Edit published letter re-renders and Alice sees new body",
-   "durationMs": 9248,
+   "durationMs": 11033,
    "scenarios": [
     "S4"
    ]
@@ -45,7 +45,7 @@
   "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed": {
    "file": "e2e/tests/s5-force-fail.spec.ts",
    "title": "S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
-   "durationMs": 6732,
+   "durationMs": 6032,
    "scenarios": [
     "S5"
    ]
@@ -53,7 +53,7 @@
   "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter": {
    "file": "e2e/tests/s6-bob-isolation.spec.ts",
    "title": "S6 Bob cannot access Alice's letter",
-   "durationMs": 5760,
+   "durationMs": 5448,
    "scenarios": [
     "S6"
    ]
@@ -61,25 +61,55 @@
   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 API templates: admin only, create, list, delete, reset": {
    "file": "e2e/tests/t01-templates.spec.ts",
    "title": "T01 API templates: admin only, create, list, delete, reset",
-   "durationMs": 80,
+   "durationMs": 63,
    "scenarios": []
   },
   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it": {
    "file": "e2e/tests/t01-templates.spec.ts",
    "title": "T01 Save a template, reload, start a letter from it",
-   "durationMs": 709,
+   "durationMs": 534,
+   "scenarios": []
+  },
+  "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy": {
+   "file": "e2e/tests/t04-admin-copy.spec.ts",
+   "title": "T04 empty table, compose form and tab title use the new copy",
+   "durationMs": 272,
    "scenarios": []
   },
   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 API: inbox read flag set by opening a ready letter": {
    "file": "e2e/tests/t05-notifications.spec.ts",
    "title": "T05 API: inbox read flag set by opening a ready letter",
-   "durationMs": 36,
+   "durationMs": 20,
    "scenarios": []
   },
   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened": {
    "file": "e2e/tests/t05-notifications.spec.ts",
    "title": "T05 Unread ready letters are counted and badged until opened",
-   "durationMs": 1894,
+   "durationMs": 1730,
+   "scenarios": []
+  },
+  "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content": {
+   "file": "e2e/tests/t07-failed-letter-page.spec.ts",
+   "title": "T07 failed letter page says it could not be delivered, with no content",
+   "durationMs": 4758,
+   "scenarios": []
+  },
+  "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back": {
+   "file": "e2e/tests/t11-crm-deny.spec.ts",
+   "title": "T11 Denying CRM access shows cancelled message and a way back",
+   "durationMs": 590,
+   "scenarios": []
+  },
+  "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back": {
+   "file": "e2e/tests/t11-crm-deny.spec.ts",
+   "title": "T11 Failed token exchange shows failed message and a way back",
+   "durationMs": 323,
+   "scenarios": []
+  },
+  "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back": {
+   "file": "e2e/tests/t11-crm-deny.spec.ts",
+   "title": "T11 Other CRM failures keep the failed message and get a way back",
+   "durationMs": 406,
    "scenarios": []
   }
  },
@@ -91,7 +121,9 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it"
+   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
+   "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content"
   ],
   "apps/admin/src/App.tsx": [
    "e2e/seed.spec.ts::seed",
@@ -100,7 +132,9 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it"
+   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
+   "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content"
   ],
   "apps/admin/src/Login.tsx": [
    "e2e/seed.spec.ts::seed",
@@ -109,7 +143,9 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it"
+   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
+   "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content"
   ],
   "apps/admin/src/main.tsx": [
    "e2e/seed.spec.ts::seed",
@@ -118,7 +154,9 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it"
+   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
+   "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content"
   ],
   "apps/admin/src/useSession.ts": [
    "e2e/seed.spec.ts::seed",
@@ -127,7 +165,9 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it"
+   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
+   "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content"
   ],
   "apps/portal/src/api.ts": [
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
@@ -135,7 +175,11 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened"
+   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back"
   ],
   "apps/portal/src/App.tsx": [
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
@@ -143,7 +187,11 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened"
+   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back"
   ],
   "apps/portal/src/Login.tsx": [
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
@@ -151,7 +199,11 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened"
+   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back"
   ],
   "apps/portal/src/main.tsx": [
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
@@ -159,7 +211,11 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened"
+   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back"
   ],
   "apps/portal/src/useSession.ts": [
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
@@ -167,7 +223,11 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened"
+   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back"
   ]
  },
  "lines": {
@@ -467,21 +527,21 @@
     70,
     71,
     76,
-    79,
+    77,
+    78,
     81,
-    82,
     83,
     84,
     85,
     86,
     87,
+    88,
     89,
-    93,
-    96,
-    99,
-    103,
+    91,
+    95,
+    98,
+    101,
     105,
-    106,
     107,
     108,
     109,
@@ -489,8 +549,12 @@
     111,
     112,
     113,
+    114,
     115,
-    116
+    116,
+    117,
+    119,
+    120
    ],
    "hit": [
     9,
@@ -531,28 +595,35 @@
     69,
     70,
     71,
-    79,
+    76,
+    77,
+    78,
     81,
-    82,
     83,
     84,
     85,
     86,
     87,
+    88,
     89,
-    93,
-    96,
-    99,
-    103,
+    91,
+    95,
+    98,
+    101,
     105,
-    106,
     107,
     108,
     109,
+    110,
     111,
     112,
+    113,
+    114,
     115,
-    116
+    116,
+    117,
+    119,
+    120
    ]
   },
   "apps/portal/src/Login.tsx": {
@@ -625,7 +696,11 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
-   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened"
+   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back"
   ],
   "api GET /crm/connection": [
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
@@ -633,7 +708,11 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened"
+   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back"
   ],
   "api GET /inbox": [
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
@@ -642,14 +721,19 @@
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 API: inbox read flag set by opening a ready letter",
-   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened"
+   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back"
   ],
   "api GET /inbox/:id": [
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 API: inbox read flag set by opening a ready letter",
-   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened"
+   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content"
   ],
   "api GET /letters": [
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
@@ -657,7 +741,9 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it"
+   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
+   "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content"
   ],
   "api GET /templates": [
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
@@ -666,7 +752,9 @@
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 API templates: admin only, create, list, delete, reset",
-   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it"
+   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
+   "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content"
   ],
   "api GET /users": [
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
@@ -674,7 +762,9 @@
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it"
+   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
+   "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content"
   ],
   "api POST /auth/login": [
    "e2e/tests/s1-admin-login.spec.ts::Letters > S1 Admin login: wrong password then correct login",
@@ -685,24 +775,32 @@
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 API templates: admin only, create, list, delete, reset",
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
+   "e2e/tests/t04-admin-copy.spec.ts::Admin copy > T04 empty table, compose form and tab title use the new copy",
    "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 API: inbox read flag set by opening a ready letter",
-   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened"
+   "e2e/tests/t05-notifications.spec.ts::Portal notifications > T05 Unread ready letters are counted and badged until opened",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Other CRM failures keep the failed message and get a way back"
   ],
   "api POST /crm/connect": [
-   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients"
+   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back"
   ],
   "api POST /letters": [
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
    "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
-   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it"
+   "e2e/tests/t01-templates.spec.ts::Letter templates > T01 Save a template, reload, start a letter from it",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content"
   ],
   "api POST /letters/:id/publish": [
    "e2e/tests/s2-publish-alice.spec.ts::Letters > S2 Create and publish letter, Alice sees it in portal",
    "e2e/tests/s4-edit-published.spec.ts::Letters > S4 Edit published letter re-renders and Alice sees new body",
    "e2e/tests/s5-force-fail.spec.ts::Letters > S5 forceFail publish ends failed with Retry; Alice inbox shows failed",
-   "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter"
+   "e2e/tests/s6-bob-isolation.spec.ts::Letters > S6 Bob cannot access Alice's letter",
+   "e2e/tests/t07-failed-letter-page.spec.ts::Letter page states > T07 failed letter page says it could not be delivered, with no content"
   ],
   "api POST /templates": [
    "e2e/tests/t01-templates.spec.ts::Letter templates > T01 API templates: admin only, create, list, delete, reset",
@@ -715,19 +813,24 @@
    "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients"
   ],
   "crm GET /authorize": [
-   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients"
+   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back"
   ],
   "crm GET /login": [
-   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients"
+   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back"
   ],
   "crm POST /authorize": [
-   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients"
+   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back"
   ],
   "crm POST /login": [
-   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients"
+   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Denying CRM access shows cancelled message and a way back"
   ],
   "crm POST /oauth/token": [
-   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients"
+   "e2e/tests/s3-connect-crm.spec.ts::Letters > S3 Portal Alice connects CRM via OAuth and sees clients",
+   "e2e/tests/t11-crm-deny.spec.ts::CRM consent outcomes > T11 Failed token exchange shows failed message and a way back"
   ]
  },
  "allRoutes": {

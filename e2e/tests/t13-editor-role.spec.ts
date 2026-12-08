@@ -23,6 +23,7 @@ test.describe("Editor role", () => {
     await expect(row.getByRole("button", { name: "Edit" })).toBeVisible();
     await expect(row.getByRole("button", { name: "Send" })).toHaveCount(0);
     await expect(row.getByRole("button", { name: "Resend" })).toHaveCount(0);
+    await expect(row.getByRole("button", { name: "Delete" })).toHaveCount(0);
 
     await row.getByRole("button", { name: "Edit" }).click();
     await page.getByLabel("Title").fill("Draft by Eddie v2");
